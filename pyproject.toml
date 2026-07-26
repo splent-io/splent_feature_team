@@ -28,7 +28,7 @@ cli_version = "1.11.0"
 # Preserved across refreshes: description, category, tags, env, and
 # requires.features_manual (dependencies invisible to static analysis).
 [tool.splent.contract]
-description = "Team — people directory (organisers, faculty, speakers); public list/detail + admin CRUD"
+description = "People directory (organisers, faculty, speakers) with public list/detail and admin CRUD"
 archetype = "full"
 
 [tool.splent.contract.provides]
