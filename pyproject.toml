@@ -25,8 +25,11 @@ cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
 # Do not edit manually — re-run `splent feature:contract --write` to refresh.
+# Preserved across refreshes: description, category, tags, env, and
+# requires.features_manual (dependencies invisible to static analysis).
 [tool.splent.contract]
 description = "Team — people directory (organisers, faculty, speakers); public list/detail + admin CRUD"
+archetype = "full"
 
 [tool.splent.contract.provides]
 routes     = ["/admin/team", "/admin/team/<int:member_id>/delete", "/admin/team/<int:member_id>/edit", "/admin/team/new", "/admin/team/roles", "/admin/team/roles/<int:role_id>/delete", "/admin/team/roles/<int:role_id>/edit", "/team", "/team/<slug>"]
@@ -40,7 +43,8 @@ translations = ["es"]
 docker     = []
 
 [tool.splent.contract.requires]
-features = []
+features = ["media"]
+features_manual = ["media"]
 env_vars = []
 signals  = []
 
