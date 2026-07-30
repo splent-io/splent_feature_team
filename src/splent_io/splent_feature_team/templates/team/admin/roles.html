@@ -21,6 +21,7 @@
     <div class="card-header"><strong>New role</strong></div>
     <div class="card-body">
         <form method="POST" action="{{ url_for('team.admin_roles') }}" class="row g-2 align-items-end">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="col-md-7">
                 <label class="form-label">Name *</label>
                 <input name="name" class="form-control" required placeholder="e.g. Faculty">
@@ -53,6 +54,7 @@
                 <tr>
                     <td colspan="2">
                         <form method="POST" action="{{ url_for('team.admin_role_edit', role_id=r.id) }}" class="row g-2 align-items-center" id="role-edit-{{ r.id }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <div class="col-md-8">
                                 <input name="name" class="form-control form-control-sm" value="{{ r.name }}" required>
                             </div>
@@ -64,6 +66,7 @@
                     <td class="text-end">
                         <button class="btn btn-sm btn-outline-primary" type="submit" form="role-edit-{{ r.id }}">Save</button>
                         <form method="POST" action="{{ url_for('team.admin_role_delete', role_id=r.id) }}" class="d-inline" onsubmit="return confirm('Delete role {{ r.name }}?')">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg></button>
                         </form>
                     </td>
