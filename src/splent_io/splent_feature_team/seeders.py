@@ -1,8 +1,8 @@
 import os
-import re
 
 from splent_framework.db import db
 from splent_framework.seeders.BaseSeeder import BaseSeeder
+from splent_framework.utils.text import slugify
 
 from splent_io.splent_feature_team.models import Role, TeamMember
 
@@ -13,7 +13,7 @@ except ImportError:
 
 
 def _slug(value: str) -> str:
-    return re.sub(r"[^a-z0-9]+", "-", value.lower()).strip("-")
+    return slugify(value)
 
 
 def _seed_image(filename, title=""):
@@ -186,7 +186,7 @@ MEMBERS = [
     },
     {
         "name": "David Romero-Organvídez",
-        "position": "Ph.D. Student",
+        "position": "Substitute Lecturer",
         "email": "drorganvidez@us.es",
         "link": "https://personal.us.es/drorganvidez/",
         "links": [
@@ -197,7 +197,7 @@ MEMBERS = [
             },
         ],
         "photo": "david-romero-organvidez.jpg",
-        "role": "PhD & Master Students",
+        "role": "Faculty",
     },
     {
         "name": "José A Zamudio",
@@ -293,6 +293,19 @@ MEMBERS = [
         "role": "PhD & Master Students",
     },
     {
+        "name": "Esther Rocío Valladolid Ortíz",
+        "position": "Master Student",
+        "email": "estvalort@alum.us.es",
+        "links": [
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/esther-roc%C3%ADo-valladolid-ort%C3%ADz-4502552b5/",
+            },
+        ],
+        "photo": "esther-rocio-valladolid-ortiz.jpg",
+        "role": "PhD & Master Students",
+    },
+    {
         "name": "Salvador Muñoz-Hermoso",
         "position": "Postdoctoral Researcher",
         "email": "samu31@dipusevilla.es",
@@ -352,19 +365,6 @@ MEMBERS = [
         "position": "Developer",
         "email": "gciria@us.es",
         "photo": "guillermo-ciria-gonzalez.jpg",
-        "role": "Technical Staff",
-    },
-    {
-        "name": "Esther Rocío Valladolid Ortíz",
-        "position": "Developer",
-        "email": "estvalort@alum.us.es",
-        "links": [
-            {
-                "label": "LinkedIn",
-                "url": "https://www.linkedin.com/in/esther-roc%C3%ADo-valladolid-ort%C3%ADz-4502552b5/",
-            },
-        ],
-        "photo": "esther-rocio-valladolid-ortiz.jpg",
         "role": "Technical Staff",
     },
     {

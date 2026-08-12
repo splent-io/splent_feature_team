@@ -1,5 +1,3 @@
-import re
-
 from flask import (
     abort,
     flash,
@@ -14,6 +12,7 @@ from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
 from splent_framework.db import db
 from splent_framework.services.service_locator import service_proxy
+from splent_framework.utils.text import slugify
 
 team_service = service_proxy("TeamService")
 
@@ -38,8 +37,7 @@ def detail(slug):
 # Helpers
 # =====================================================================
 def _slugify(value):
-    base = re.sub(r"[^a-z0-9]+", "-", (value or "").lower()).strip("-")
-    return base or "item"
+    return slugify(value) or "item"
 
 
 def _unique_slug(model, value, exclude_id=None):

@@ -25,6 +25,16 @@ def seeded(test_client):
 def test_the_seeder_data_holds_the_whole_team():
     assert len(ROLES) == 5
     assert len(MEMBERS) == 41
+    counts = {role: 0 for role in ROLES}
+    for m in MEMBERS:
+        counts[m["role"]] += 1
+    assert counts == {
+        "Faculty": 10,
+        "PhD & Master Students": 10,
+        "Active Collaborators": 3,
+        "Technical Staff": 4,
+        "Former Members & Collaborators": 14,
+    }
 
 
 def test_every_member_photo_is_bundled():
@@ -70,3 +80,14 @@ def test_a_known_member_carries_his_card_data(seeded):
         assert david.photo
     else:
         assert david.photo == ""
+
+
+def test_accented_names_get_clean_ascii_slugs(seeded):
+    jesus = TeamMember.query.filter_by(slug="jesus-moreno-leon").one()
+    assert jesus.name == "Jesús Moreno León"
+
+
+def test_david_romero_moved_to_faculty(seeded):
+    david = TeamMember.query.filter_by(slug="david-romero-organvidez").one()
+    assert david.position == "Substitute Lecturer"
+    assert [role.name for role in david.roles] == ["Faculty"]
