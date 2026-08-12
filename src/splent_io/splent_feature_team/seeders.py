@@ -45,9 +45,15 @@ MEMBERS = [
         "email": "benavides@us.es",
         "link": "https://departamento.us.es/lsi/profesor/benavides-cuevas-david-felipe/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=2gPJKDIAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=2gPJKDIAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-8449-3273"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/david-benavides-cuevas-9283a5246/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/david-benavides-cuevas-9283a5246/",
+            },
         ],
         "photo": "david-benavides.jpg",
         "role": "Faculty",
@@ -56,9 +62,15 @@ MEMBERS = [
         "name": "José A Galindo",
         "position": "Associate Professor",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=uxDrE_8AAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=uxDrE_8AAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0001-9293-9784"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jos%C3%A9-%C3%A1ngel-galindo-duarte-131b8322/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/jos%C3%A9-%C3%A1ngel-galindo-duarte-131b8322/",
+            },
         ],
         "photo": "jose-a-galindo.jpg",
         "role": "Faculty",
@@ -79,9 +91,15 @@ MEMBERS = [
         "email": "fjdominguez@us.es",
         "link": "https://investigacion.us.es/sisius/sis_showpub.php?idpers=14147",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.com/citations?user=4X9Q5DvfAboC"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.com/citations?user=4X9Q5DvfAboC",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0003-3502-8858"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/francisco-jos%C3%A9-dom%C3%ADnguez-mayo-410803b/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/francisco-jos%C3%A9-dom%C3%ADnguez-mayo-410803b/",
+            },
         ],
         "photo": "f-j-dominguez-mayo.jpg",
         "role": "Faculty",
@@ -90,7 +108,10 @@ MEMBERS = [
         "name": "Megha Bhushan",
         "position": "Postdoctoral Researcher",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.co.in/citations?user=deFlwLIAAAAJ&hl=en"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.co.in/citations?user=deFlwLIAAAAJ&hl=en",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0003-4309-875X"},
         ],
         "photo": "megha-bhushan.jpg",
@@ -102,7 +123,10 @@ MEMBERS = [
         "email": "molivero@us.es",
         "link": "https://idus.us.es/author-profiles/7155",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=OxocuRUAAAAJ"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=OxocuRUAAAAJ",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-6627-3699"},
         ],
         "photo": "miguel-olivero.jpg",
@@ -114,7 +138,10 @@ MEMBERS = [
         "email": "antonio.gutierrez@jku.at",
         "link": "https://prisma.us.es/investigador/5770",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=e6TzriYAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=e6TzriYAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-2669-5942"},
             {"label": "LinkedIn", "url": "https://www.linkedin.com/in/cefiro/"},
         ],
@@ -126,9 +153,15 @@ MEMBERS = [
         "position": "Assistant Professor",
         "email": "jmorenol@us.es",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.com/citations?user=ADmHd7sAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.com/citations?user=ADmHd7sAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-3821-5707"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/morenoleonjesus/?originalSubdomain=es"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/morenoleonjesus/?originalSubdomain=es",
+            },
         ],
         "photo": "jesus-moreno-leon.jpg",
         "role": "Faculty",
@@ -138,9 +171,15 @@ MEMBERS = [
         "position": "Associate Professor",
         "email": "jorgarcia@us.es",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=O719x-wAAAAJ"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=O719x-wAAAAJ",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-1300-4647"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jorge-garcia-gutierrez-10296725/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/jorge-garcia-gutierrez-10296725/",
+            },
         ],
         "photo": "jorge-garcia.jpg",
         "role": "Faculty",
@@ -152,7 +191,10 @@ MEMBERS = [
         "link": "https://personal.us.es/drorganvidez/",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-8228-3483"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/davidromeroorganvidez/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/davidromeroorganvidez/",
+            },
         ],
         "photo": "david-romero-organvidez.jpg",
         "role": "PhD & Master Students",
@@ -163,7 +205,10 @@ MEMBERS = [
         "email": "jzamudio@us.es",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-5025-7424"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/joszamama/?_l=es_ES"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/joszamama/?_l=es_ES",
+            },
         ],
         "photo": "jose-a-zamudio.jpg",
         "role": "PhD & Master Students",
@@ -174,7 +219,10 @@ MEMBERS = [
         "email": "jsanchez7@us.es",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0009-0004-0436-5725"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jos%C3%A9-manuel-s%C3%A1nchez-ruiz-b5315b227/?originalSubdomain=es"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/jos%C3%A9-manuel-s%C3%A1nchez-ruiz-b5315b227/?originalSubdomain=es",
+            },
         ],
         "photo": "jose-manuel-sanchez-ruiz.jpg",
         "role": "PhD & Master Students",
@@ -194,7 +242,10 @@ MEMBERS = [
         "position": "Ph.D. Student",
         "email": "nlopez1@us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/noelia-l%C3%B3pez-dur%C3%A1n-346380236/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/noelia-l%C3%B3pez-dur%C3%A1n-346380236/",
+            },
         ],
         "photo": "noelia-lopez-duran.jpg",
         "role": "PhD & Master Students",
@@ -205,7 +256,10 @@ MEMBERS = [
         "email": "fbenitez1@us.es",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0009-0007-8840-4868"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/francisco-ben%C3%ADtez-ruis-d%C3%ADaz-85685b2b1/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/francisco-ben%C3%ADtez-ruis-d%C3%ADaz-85685b2b1/",
+            },
         ],
         "photo": "francisco-sebastian-benitez-ruis-diaz.jpg",
         "role": "PhD & Master Students",
@@ -244,7 +298,10 @@ MEMBERS = [
         "email": "samu31@dipusevilla.es",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-8130-7869"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/salvador-mu%C3%B1oz-hermoso-840a5678/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/salvador-mu%C3%B1oz-hermoso-840a5678/",
+            },
         ],
         "photo": "salvador-munoz-hermoso.jpg",
         "role": "Active Collaborators",
@@ -256,7 +313,10 @@ MEMBERS = [
         "email": "achaconl1@unemi.edu.ec",
         "link": "https://www.unemi.edu.ec/index.php/team/ana-chacon-luna/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=0QcmQIYAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=0QcmQIYAAAAJ&hl=es",
+            },
         ],
         "photo": "ana-eva-chacon-luna.jpg",
         "role": "Active Collaborators",
@@ -269,7 +329,10 @@ MEMBERS = [
         "link": "https://www.unemi.edu.ec/index.php/team/victor-rea-sanchez/",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-9170-9407"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/v%C3%ADctor-hugo-rea-s%C3%A1nchez-05a6a125/?trk=public_profile_samename-profile&originalSubdomain=ec"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/v%C3%ADctor-hugo-rea-s%C3%A1nchez-05a6a125/?trk=public_profile_samename-profile&originalSubdomain=ec",
+            },
         ],
         "photo": "victor-rea-sanchez.jpg",
         "role": "Active Collaborators",
@@ -296,7 +359,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "estvalort@alum.us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/esther-roc%C3%ADo-valladolid-ort%C3%ADz-4502552b5/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/esther-roc%C3%ADo-valladolid-ort%C3%ADz-4502552b5/",
+            },
         ],
         "photo": "esther-rocio-valladolid-ortiz.jpg",
         "role": "Technical Staff",
@@ -307,7 +373,10 @@ MEMBERS = [
         "email": "albertovalen14@gmail.com",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0009-0002-8779-1273"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/alberto-valenzuela-mu%C3%B1oz-28b6553a5/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/alberto-valenzuela-mu%C3%B1oz-28b6553a5/",
+            },
         ],
         "photo": "alberto-valenzuela-munoz.jpg",
         "role": "Technical Staff",
@@ -317,7 +386,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "mrivbec@gmail.com",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/mario-rivas-becerra-b83587381/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/mario-rivas-becerra-b83587381/",
+            },
         ],
         "photo": "mario-rivas-becerra.jpg",
         "role": "Technical Staff",
@@ -342,7 +414,10 @@ MEMBERS = [
         "email": "amtrujillo@us.es",
         "links": [
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-7282-3386"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/antonio-germ%C3%A1n-m%C3%A1rquez-trujillo-0aaa63215/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/antonio-germ%C3%A1n-m%C3%A1rquez-trujillo-0aaa63215/",
+            },
         ],
         "photo": "antonio-german-marquez-trujillo.jpg",
         "role": "Former Members & Collaborators",
@@ -352,7 +427,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "ajimenez34@us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/antonio-jimenez-ortega-612284235/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/antonio-jimenez-ortega-612284235/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+            },
         ],
         "photo": "antonio-jimenez-ortega.jpg",
         "role": "Former Members & Collaborators",
@@ -362,7 +440,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "rafharman@alum.us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/rafael-harana-58aa66278/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/rafael-harana-58aa66278/",
+            },
         ],
         "photo": "rafael-harana-mancilla.png",
         "role": "Former Members & Collaborators",
@@ -372,7 +453,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "isamyloje@alum.us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/isabela-mylon%C3%A1s-ojeda-306ab51a6/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/isabela-mylon%C3%A1s-ojeda-306ab51a6/",
+            },
         ],
         "photo": "isabel-mylonas.jpg",
         "role": "Former Members & Collaborators",
@@ -382,7 +466,10 @@ MEMBERS = [
         "position": "Developer",
         "email": "jnavarro17@us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/julio-navarro-rodriguez-427985233/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/julio-navarro-rodriguez-427985233/?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app",
+            },
         ],
         "photo": "julio-navarro-rodriguez.jpg",
         "role": "Former Members & Collaborators",
@@ -392,7 +479,10 @@ MEMBERS = [
         "position": "Sysadmin",
         "email": "ppazo@us.es",
         "links": [
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/pablo-pazo-jim%C3%A9nez-947155155/"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/pablo-pazo-jim%C3%A9nez-947155155/",
+            },
         ],
         "photo": "pablo-pazo.jpg",
         "role": "Former Members & Collaborators",
@@ -404,7 +494,10 @@ MEMBERS = [
         "email": "horcas@uma.es",
         "link": "https://itis.uma.es/personal/jose-miguel-horcas-aguilera/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=BOtUSUwAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=BOtUSUwAAAAJ&hl=es",
+            },
             {"label": "LinkedIn", "url": "https://www.linkedin.com/in/miguelijordan/"},
         ],
         "photo": "jose-miguel-horcas.webp",
@@ -428,9 +521,15 @@ MEMBERS = [
         "email": "jrodass@unemi.edu.ec",
         "link": "https://www.unemi.edu.ec/index.php/team/jorge-rodas-silva/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.com.ec/citations?user=4mRwvC0AAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.com.ec/citations?user=4mRwvC0AAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0001-6526-7740"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/jrodasss/?originalSubdomain=ec"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/jrodasss/?originalSubdomain=ec",
+            },
         ],
         "photo": "jorge-rodas-silva.jpg",
         "role": "Former Members & Collaborators",
@@ -442,7 +541,10 @@ MEMBERS = [
         "email": "vicerrectorado_academico@unemi.edu.ec",
         "link": "https://www.unemi.edu.ec/index.php/team/jesennia-cardenas-cobo/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.es/citations?user=fGGrG4kAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.es/citations?user=fGGrG4kAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0001-8580-8743"},
         ],
         "photo": "jesennia-cardenas-cobo.jpg",
@@ -454,9 +556,15 @@ MEMBERS = [
         "affiliation": "Universidad Católica del Norte, Chile",
         "email": "cvidal@utalca.cl",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.cl/citations?user=pePNm1IAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.cl/citations?user=pePNm1IAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-1600-3447"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/cristian-vidal-silva-1a44bb21/?originalSubdomain=cl"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/cristian-vidal-silva-1a44bb21/?originalSubdomain=cl",
+            },
         ],
         "photo": "cristian-vidal-silva.jpg",
         "role": "Former Members & Collaborators",
@@ -467,9 +575,15 @@ MEMBERS = [
         "affiliation": "Universidad Estatal de Milagro, Ecuador",
         "link": "https://www.unemi.edu.ec/index.php/team/mariuxi-vinueza-morales/",
         "links": [
-            {"label": "Google Scholar", "url": "https://scholar.google.com.ec/citations?user=qU5lBlAAAAAJ&hl=es"},
+            {
+                "label": "Google Scholar",
+                "url": "https://scholar.google.com.ec/citations?user=qU5lBlAAAAAJ&hl=es",
+            },
             {"label": "ORCID", "url": "https://orcid.org/0000-0002-6760-6061"},
-            {"label": "LinkedIn", "url": "https://www.linkedin.com/in/mariuxi-geovanna-vinueza-morales-2b050925/?originalSubdomain=ec"},
+            {
+                "label": "LinkedIn",
+                "url": "https://www.linkedin.com/in/mariuxi-geovanna-vinueza-morales-2b050925/?originalSubdomain=ec",
+            },
         ],
         "photo": "mariuxi-vinueza-morales.jpg",
         "role": "Former Members & Collaborators",
@@ -493,7 +607,9 @@ class TeamSeeder(BaseSeeder):
                 slug=_slug(m["name"]),
                 position=m.get("position", ""),
                 affiliation=m.get("affiliation", "Universidad de Sevilla"),
-                photo=_seed_image(m["photo"], title=m["name"]) if m.get("photo") else "",
+                photo=_seed_image(m["photo"], title=m["name"])
+                if m.get("photo")
+                else "",
                 email=m.get("email", ""),
                 link=m.get("link", ""),
                 links=m.get("links", []),
