@@ -9,7 +9,7 @@
 {% block content %}
 <article class="container section member-detail">
     {% if member.photo %}
-    <img class="member-detail__photo" src="{{ member.photo }}" alt="{{ member.name }}">
+    <img class="member-detail__photo" src="{{ member.photo }}" alt="{{ member.name }}" data-lightbox>
     {% endif %}
 
     {% if member.roles %}
