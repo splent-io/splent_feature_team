@@ -321,7 +321,7 @@ MEMBERS = [
     },
     {
         "name": "Ana Eva Chacón-Luna",
-        "position": "Ph.D. Student",
+        "position": "Postdoctoral Researcher",
         "affiliation": "Universidad Estatal de Milagro, Ecuador",
         "email": "achaconl1@unemi.edu.ec",
         "link": "https://www.unemi.edu.ec/index.php/team/ana-chacon-luna/",
@@ -336,7 +336,7 @@ MEMBERS = [
     },
     {
         "name": "Víctor Rea Sánchez",
-        "position": "Ph.D. Student",
+        "position": "Postdoctoral Researcher",
         "affiliation": "Universidad Estatal de Milagro, Ecuador",
         "email": "vreas@unemi.edu.ec",
         "link": "https://www.unemi.edu.ec/index.php/team/victor-rea-sanchez/",
