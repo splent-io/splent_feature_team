@@ -87,6 +87,14 @@
     box-shadow: 0 14px 30px rgba(0, 0, 0, .2);
 }
 
+/* Stretched detail link behind the overlay; the card itself is an <article>
+   so the per-profile links in the footer row stay valid, clickable anchors. */
+.member-card__link {
+    position: absolute;
+    inset: 0;
+    display: block;
+}
+
 .member-card__photo {
     position: absolute;
     inset: 0;
@@ -119,6 +127,9 @@
         rgba(0, 0, 0, .45) 68%,
         rgba(0, 0, 0, .88) 100%
     );
+    /* Clicks fall through to the stretched detail link below; the per-profile
+       links row re-enables its own pointer events. */
+    pointer-events: none;
 }
 
 /* Scoped under .member-card so a skin's generic h3 colour can't override white. */
@@ -135,4 +146,28 @@
     color: rgba(255, 255, 255, .85);
     font-size: .85rem;
     text-shadow: 0 1px 6px rgba(0, 0, 0, .55);
+}
+
+/* ── Compact per-profile links row, the card footer the old site had ───────── */
+.member-card__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .1rem .65rem;
+    margin-top: .45rem;
+    pointer-events: auto;
+}
+
+.member-card .member-card__links a {
+    color: rgba(255, 255, 255, .78);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, .55);
+}
+
+.member-card .member-card__links a:hover {
+    color: #ffffff;
+    text-decoration: underline;
 }

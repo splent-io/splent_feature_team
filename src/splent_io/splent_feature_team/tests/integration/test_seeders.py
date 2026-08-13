@@ -37,6 +37,25 @@ def test_the_seeder_data_holds_the_whole_team():
     }
 
 
+def test_member_card_details_are_wellformed():
+    """Every email is plain, every URL is http(s), labels never repeat."""
+    for m in MEMBERS:
+        email = m.get("email", "")
+        if email:
+            assert "@" in email and not email.startswith("mailto:"), m["name"]
+        if m.get("link"):
+            assert m["link"].startswith(("http://", "https://")), m["name"]
+        labels = [link["label"] for link in m.get("links", [])]
+        assert len(labels) == len(set(labels)), m["name"]
+        for link in m.get("links", []):
+            assert link["url"].startswith(("http://", "https://")), m["name"]
+
+
+def test_emails_match_the_original_site_export():
+    # 34 of the 41 cards on diversolab.us.es/team/ carry a mailto icon.
+    assert sum(1 for m in MEMBERS if m.get("email")) == 34
+
+
 def test_every_member_photo_is_bundled():
     seed_dir = os.path.join(os.path.dirname(seeders.__file__), "seed_media")
     for m in MEMBERS:
@@ -69,12 +88,15 @@ def test_a_known_member_carries_his_card_data(seeded):
     assert david.position == "Full Professor"
     assert david.affiliation == "Universidad de Sevilla"
     assert david.email == "benavides@us.es"
-    assert david.link
-    assert {link["label"] for link in david.links} == {
+    assert (
+        david.link
+        == "https://departamento.us.es/lsi/profesor/benavides-cuevas-david-felipe/"
+    )
+    assert [link["label"] for link in david.links] == [
         "Google Scholar",
         "ORCID",
         "LinkedIn",
-    }
+    ]
     assert [role.name for role in david.roles] == ["Faculty"]
     if seeders.MediaService is not None:
         assert david.photo
@@ -91,3 +113,26 @@ def test_david_romero_moved_to_faculty(seeded):
     david = TeamMember.query.filter_by(slug="david-romero-organvidez").one()
     assert david.position == "Substitute Lecturer"
     assert [role.name for role in david.roles] == ["Faculty"]
+
+
+def test_enriched_members_keep_every_original_card_link(seeded):
+    antonio = TeamMember.query.filter_by(
+        slug="antonio-manuel-guiterrez-fernandez"
+    ).one()
+    assert antonio.email == "antonio.gutierrez@jku.at"
+    assert antonio.link == "https://prisma.us.es/investigador/5770"
+    assert [link["label"] for link in antonio.links] == [
+        "Google Scholar",
+        "ORCID",
+        "LinkedIn",
+    ]
+
+    jorge = TeamMember.query.filter_by(slug="jorge-rodas-silva").one()
+    assert jorge.email == "jrodass@unemi.edu.ec"
+    assert jorge.link == "https://www.unemi.edu.ec/index.php/team/jorge-rodas-silva/"
+    assert [link["label"] for link in jorge.links] == [
+        "Google Scholar",
+        "ORCID",
+        "LinkedIn",
+    ]
+    assert jorge.affiliation == "Universidad Estatal de Milagro, Ecuador"
