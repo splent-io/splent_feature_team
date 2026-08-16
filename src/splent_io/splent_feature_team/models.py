@@ -69,5 +69,14 @@ class TeamMember(db.Model):
         lazy="selectin",
     )
 
+    @property
+    def public_url(self) -> str:
+        """The member's public profile address. Other features that hold a
+        person's name (events, for its speakers) link here without knowing
+        this feature's endpoints."""
+        from flask import url_for
+
+        return url_for("team.detail", slug=self.slug)
+
     def __repr__(self):
         return f"TeamMember<{self.slug}>"

@@ -13,5 +13,8 @@ class TeamService(BaseService):
     def get_by_slug(self, slug):
         return self.repository.get_by_slug(slug)
 
+    def find_by_name(self, name):
+        return self.repository.find_by_name(name)
+
     def roles(self):
         return Role.query.order_by(Role.order.asc(), Role.name.asc()).all()

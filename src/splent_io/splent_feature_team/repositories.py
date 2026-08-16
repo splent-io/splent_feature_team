@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from splent_io.splent_feature_team.models import Role, TeamMember
+from splent_framework.db import db
 from splent_framework.repositories.BaseRepository import BaseRepository
 
 
@@ -17,6 +18,22 @@ class TeamRepository(BaseRepository):
 
     def get_by_slug(self, slug: str) -> TeamMember | None:
         return TeamMember.query.filter_by(slug=slug).first()
+
+    def find_by_name(self, name: str) -> TeamMember | None:
+        """The published member whose name matches, ignoring case and
+        surrounding whitespace. Other features (events, for its speakers)
+        use it to turn a plain name into a link to the profile."""
+        name = (name or "").strip()
+        if not name:
+            return None
+        return (
+            TeamMember.query.filter(
+                TeamMember.published.is_(True),
+                db.func.lower(TeamMember.name) == name.lower(),
+            )
+            .order_by(TeamMember.order.asc())
+            .first()
+        )
 
     def roles(self) -> list[Role]:
         return Role.query.order_by(Role.order.asc(), Role.name.asc()).all()
