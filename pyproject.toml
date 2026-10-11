@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_team"
-version = "0.3.4"
+version = "0.4.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -37,7 +37,7 @@ archetype = "full"
 
 [tool.splent.contract.provides]
 routes     = ["/admin/team", "/admin/team/<int:member_id>/delete", "/admin/team/<int:member_id>/edit", "/admin/team/new", "/admin/team/roles", "/admin/team/roles/<int:role_id>/delete", "/admin/team/roles/<int:role_id>/edit", "/team", "/team/<slug>"]
-blueprints = []
+blueprints = ["team_bp"]
 models     = ["Role", "TeamMember"]
 commands   = ["hello"]
 hooks      = ["layout.authenticated_sidebar"]
@@ -45,6 +45,9 @@ services   = ["TeamService"]
 signals    = []
 translations = ["es"]
 docker     = []
+
+[tool.splent.contract.provides.commands_help]
+hello = { usage = "", help = "Example command \u2014 replace with your own." }
 
 [tool.splent.contract.requires]
 features = ["media"]
@@ -57,4 +60,4 @@ services  = ["TeamService"]
 templates = ["team/admin/form.html", "team/admin/list.html", "team/admin/roles.html", "team/detail.html", "team/index.html", "team/list.html"]
 models    = ["Role", "TeamMember"]
 hooks     = ["layout.authenticated_sidebar"]
-routes    = false
+routes    = true
