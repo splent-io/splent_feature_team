@@ -136,3 +136,12 @@ def test_enriched_members_keep_every_original_card_link(seeded):
         "LinkedIn",
     ]
     assert jorge.affiliation == "Universidad Estatal de Milagro, Ecuador"
+
+
+def test_seeded_sections_carry_no_organisation_details(seeded):
+    # The seeded sections are plain groups, so the public page renders them
+    # as bare headings, as it did before roles could carry these details.
+    for role in Role.query.all():
+        assert not role.description, role.name
+        assert not role.logo, role.name
+        assert not role.link, role.name

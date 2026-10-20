@@ -41,3 +41,66 @@ msgstr ""
 msgid "No team members yet."
 msgstr ""
 
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:4 src/splent_io/splent_feature_team/templates/team/admin/role_form.html:9
+msgid "Edit role"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:10
+msgid "The description, the logo and the website appear under the section heading on the public team page."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:12
+msgid "Back to roles"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:26
+msgid "Name"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:30
+msgid "Order"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:34
+msgid "Description"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:36
+msgid "Optional. Useful when the role stands for an organisation, such as a university or a partner lab."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:39
+msgid "Website URL"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:41
+msgid "Optional. Links the logo and shows the address under the description."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:44
+msgid "Logo"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:48
+msgid "Current logo"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:52
+msgid "Pick a logo from the media library. Upload new logos in /admin/media."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:57
+msgid "Cancel"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:58
+msgid "Save role"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/roles.html:73
+msgid "Description, logo and website"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/admin/roles.html:73
+msgid "Details"
+msgstr ""

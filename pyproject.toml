@@ -34,7 +34,7 @@ cli_version = "1.11.0"
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
-description = "People directory (organisers, faculty, speakers) with public list/detail and admin CRUD"
+description = "People directory grouped by role (faculty, organisers, speakers, or organisations with a description, a logo and a website) with public list/detail and admin CRUD"
 archetype = "full"
 
 [tool.splent.contract.provides]
@@ -59,7 +59,7 @@ signals  = []
 
 [tool.splent.contract.extensible]
 services  = ["TeamService"]
-templates = ["team/admin/form.html", "team/admin/list.html", "team/admin/roles.html", "team/detail.html", "team/index.html", "team/list.html"]
+templates = ["team/admin/form.html", "team/admin/list.html", "team/admin/role_form.html", "team/admin/roles.html", "team/detail.html", "team/index.html", "team/list.html"]
 models    = ["Role", "TeamMember"]
 hooks     = ["layout.authenticated_sidebar"]
 routes    = true

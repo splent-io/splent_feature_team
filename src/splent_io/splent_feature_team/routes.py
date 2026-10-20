@@ -85,6 +85,25 @@ def _apply_roles(member, form):
     member.roles = Role.query.filter(Role.id.in_(ids)).all() if ids else []
 
 
+def _apply_role_details(role, form):
+    """Copy the optional section details the form carries onto ``role``.
+
+    Only the fields present in the form change. The quick edit on the roles
+    list posts the name and the order alone, and must not wipe a description
+    or a logo set on the full form. The logo picker posts nothing when none
+    of its options is checked, which happens for a logo a seeder set from
+    outside the media library, so that logo is kept as well.
+    """
+    for field in ("description", "logo", "link"):
+        if field in form:
+            setattr(role, field, (form.get(field) or "").strip())
+
+
+def _images():
+    """Image-only media items offered in the logo picker."""
+    return [m for m in service_proxy("MediaService").list_recent() if m.is_image]
+
+
 # =====================================================================
 # ADMIN — members
 # =====================================================================
@@ -169,27 +188,32 @@ def admin_roles():
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
         if name:
-            db.session.add(
-                Role(
-                    name=name,
-                    slug=_unique_slug(Role, name),
-                    order=int(request.form.get("order") or 0),
-                )
+            role = Role(
+                name=name,
+                slug=_unique_slug(Role, name),
+                order=int(request.form.get("order") or 0),
             )
+            _apply_role_details(role, request.form)
+            db.session.add(role)
             db.session.commit()
             flash(f"Created role “{name}”.", "success")
         return redirect(url_for("team.admin_roles"))
     return render_template("team/admin/roles.html", roles=team_service.roles())
 
 
-@team_bp.route("/admin/team/roles/<int:role_id>/edit", methods=["POST"])
+@team_bp.route("/admin/team/roles/<int:role_id>/edit", methods=["GET", "POST"])
 @role_required(*PANEL_ROLES)
 def admin_role_edit(role_id):
     role = Role.query.get_or_404(role_id)
+    if request.method == "GET":
+        # The full form: the list edits name and order inline, this page
+        # adds the description, the logo and the website of the section.
+        return render_template("team/admin/role_form.html", role=role, media=_images())
     name = (request.form.get("name") or "").strip()
     if name:
         role.name = name
         role.order = int(request.form.get("order") or role.order or 0)
+        _apply_role_details(role, request.form)
         db.session.commit()
         flash("Role updated.", "success")
     return redirect(url_for("team.admin_roles"))

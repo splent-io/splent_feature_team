@@ -1,0 +1,61 @@
+{% extends "base_template.html" %}
+{% from "media/_picker.html" import media_picker %}
+
+{% block title %}{{ _('Edit role') }}{% endblock %}
+
+{% block content %}
+<div class="d-flex flex-column align-items-start gap-2 mb-4">
+    <div>
+        <h1 class="h3 mb-0">{{ _('Edit role') }}</h1>
+        <p class="text-muted mb-0">{{ _('The description, the logo and the website appear under the section heading on the public team page.') }}</p>
+    </div>
+    <a href="{{ url_for('team.admin_roles') }}" class="btn btn-outline-secondary">← {{ _('Back to roles') }}</a>
+</div>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% for category, message in messages %}
+        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
+    {% endfor %}
+{% endwith %}
+
+<form method="POST" action="{{ url_for('team.admin_role_edit', role_id=role.id) }}" class="card">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body">
+        <div class="row g-3">
+            <div class="col-md-8">
+                <label class="form-label" for="role-name">{{ _('Name') }} *</label>
+                <input id="role-name" name="name" class="form-control" required value="{{ role.name }}">
+            </div>
+            <div class="col-md-4">
+                <label class="form-label" for="role-order">{{ _('Order') }}</label>
+                <input id="role-order" name="order" type="number" class="form-control" value="{{ role.order or 0 }}">
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="role-description">{{ _('Description') }}</label>
+                <textarea id="role-description" name="description" class="form-control" rows="4">{{ role.description or '' }}</textarea>
+                <div class="form-text">{{ _('Optional. Useful when the role stands for an organisation, such as a university or a partner lab.') }}</div>
+            </div>
+            <div class="col-12">
+                <label class="form-label" for="role-link">{{ _('Website URL') }}</label>
+                <input id="role-link" name="link" type="url" class="form-control" value="{{ role.link or '' }}" placeholder="https://example.org">
+                <div class="form-text">{{ _('Optional. Links the logo and shows the address under the description.') }}</div>
+            </div>
+            <div class="col-12">
+                <label class="form-label">{{ _('Logo') }}</label>
+                {% if role.logo %}
+                <div class="d-flex align-items-center gap-2 mb-2">
+                    <img src="{{ role.logo }}" alt="" style="width:64px;height:64px;border-radius:6px;object-fit:contain;background:#f8f9fa">
+                    <span class="text-muted small">{{ _('Current logo') }}</span>
+                </div>
+                {% endif %}
+                {{ media_picker("logo", role.logo, media, value_attr="url") }}
+                <div class="form-text">{{ _('Pick a logo from the media library. Upload new logos in /admin/media.') }}</div>
+            </div>
+        </div>
+    </div>
+    <div class="card-footer text-end">
+        <a href="{{ url_for('team.admin_roles') }}" class="btn btn-link text-muted">{{ _('Cancel') }}</a>
+        <button class="btn btn-primary" type="submit">{{ _('Save role') }}</button>
+    </div>
+</form>
+{% endblock %}

@@ -10,7 +10,24 @@
 {% block content %}
 <div class="container section">
     {% for role, members in groups.items() %}
+    {#- A role that stands for an organisation carries a logo, a description
+        or a website; a plain role renders as the bare heading it always was. #}
+    {%- if role.logo or role.description or role.link %}
+    <header class="team-group">
+        {% if role.logo %}
+        {% if role.link %}<a class="team-group__logo-link" href="{{ role.link }}" target="_blank" rel="noopener">{% endif %}
+        <img class="team-group__logo" src="{{ role.logo }}" alt="{{ role.name }}" loading="lazy">
+        {% if role.link %}</a>{% endif %}
+        {% endif %}
+        <div class="team-group__body">
+            <h2 class="section-title">{{ role.name }}</h2>
+            {% if role.description %}<p class="team-group__description">{{ role.description }}</p>{% endif %}
+            {% if role.link %}<a class="team-group__website" href="{{ role.link }}" target="_blank" rel="noopener">{{ role.link.split('://')[-1].rstrip('/') }}</a>{% endif %}
+        </div>
+    </header>
+    {%- else %}
     <h2 class="section-title">{{ role.name }}</h2>
+    {%- endif %}
     <div class="member-grid">
         {% for m in members %}
         <article class="member-card">

@@ -1,0 +1,100 @@
+# splent_feature_team
+
+The `team` feature of a [SPLENT](https://splent.io) product line.
+
+A SPLENT feature is a Python package that a product composes with others:
+its models, routes, services, templates and hooks are registered when the
+product starts. What this feature provides and requires is listed in the
+`[tool.splent.contract]` section of `pyproject.toml`, which
+`splent feature:contract --write` keeps in sync with the source.
+
+## What it does
+
+A directory of people. `/team` lists the published members grouped by
+role, in the order of `Role.order`, and `/team/<slug>` shows one profile.
+A member can hold several roles and then appears under each of them.
+
+The panel manages it at `/admin/team` (members) and `/admin/team/roles`
+(roles). Only the panel's accounts reach those screens.
+
+## Roles that stand for an organisation
+
+A role is a section of the page. When a product groups its people by
+organisation (a university, a company, a partner lab), each organisation is
+a role, and the role can carry three optional details.
+
+| Column        | What the public page shows                              |
+|---------------|---------------------------------------------------------|
+| `description` | a paragraph under the section heading                   |
+| `logo`        | an image beside the heading, an image URL like `TeamMember.photo` |
+| `link`        | the website, linked from the logo and shown as an address |
+
+A role without any of them renders as the bare heading it always was, so
+products that group by job (Faculty, Students, Staff) see no difference.
+
+In the panel, the Details button of each role on `/admin/team/roles` opens
+the full form, where the logo is picked from the media library.
+
+A product seeds its organisations with its own seeder, replacing this
+feature's sample data.
+
+```python
+import os
+
+from splent_framework.seeders.BaseSeeder import BaseSeeder
+from splent_io.splent_feature_media.services import MediaService
+from splent_io.splent_feature_team.models import Role, TeamMember
+
+LOGOS = os.path.join(os.path.dirname(__file__), "static", "logos")
+
+
+class MyTeamSeeder(BaseSeeder):
+    replaces = ("splent_io.splent_feature_team.seeders",)
+
+    def run(self):
+        logo = MediaService().import_from_file(
+            os.path.join(LOGOS, "somewhere.svg"), source_key="seed://my/somewhere"
+        )
+        [university] = self.seed(
+            [
+                Role(
+                    name="University of Somewhere",
+                    slug="university-of-somewhere",
+                    order=1,
+                    description="Develops and runs the platform.",
+                    logo=logo.url,
+                    link="https://www.somewhere.example",
+                )
+            ]
+        )
+        person = TeamMember(name="Ada Lovelace", slug="ada-lovelace")
+        person.roles = [university]
+        self.seed([person])
+```
+
+A product that wants other markup for the page overrides
+`team/list.html` in its own templates. Each group is a `Role` with
+`description`, `logo` and `link` next to its `name`.
+
+## Use it in a product
+
+```bash
+splent feature:add splent_feature_team
+```
+
+## Develop
+
+```bash
+splent feature:test splent_feature_team
+splent feature:contract splent_feature_team
+```
+
+## Release
+
+```bash
+splent feature:release splent_feature_team --dry-run --bump patch
+splent feature:release splent_feature_team
+```
+
+The first command rehearses the release and changes nothing. The second
+publishes it to the git forge and to PyPI, and a PyPI version is permanent.

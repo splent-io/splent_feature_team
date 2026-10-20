@@ -46,7 +46,7 @@
                 <tr>
                     <th>Name</th>
                     <th style="width:120px">Order</th>
-                    <th style="width:200px" class="text-end">Actions</th>
+                    <th style="width:240px" class="text-end">Actions</th>
                 </tr>
             </thead>
             <tbody>
@@ -62,8 +62,15 @@
                                 <input name="order" type="number" class="form-control form-control-sm" value="{{ r.order }}">
                             </div>
                         </form>
+                        {% if r.logo or r.description %}
+                        <div class="d-flex align-items-center gap-2 mt-2 text-muted small">
+                            {% if r.logo %}<img src="{{ r.logo }}" alt="" style="width:28px;height:28px;border-radius:4px;object-fit:contain;background:#f8f9fa">{% endif %}
+                            {% if r.description %}<span>{{ r.description | truncate(90) }}</span>{% endif %}
+                        </div>
+                        {% endif %}
                     </td>
                     <td class="text-end">
+                        <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('team.admin_role_edit', role_id=r.id) }}" title="{{ _('Description, logo and website') }}">{{ _('Details') }}</a>
                         <button class="btn btn-sm btn-outline-primary" type="submit" form="role-edit-{{ r.id }}">Save</button>
                         <form method="POST" action="{{ url_for('team.admin_role_delete', role_id=r.id) }}" class="d-inline" onsubmit="return confirm('Delete role {{ r.name }}?')">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -25,6 +25,11 @@ class Role(db.Model):
     Examples: Faculty, PhD & Master Students, Organisers, Technical Staff.
     A member can hold several roles (many-to-many), so e.g. someone can be both
     Faculty and an Organiser. ``order`` drives the display order of sections.
+
+    A section can also stand for an organisation (a university, a company, a
+    partner lab) when a product groups its people that way. ``description``,
+    ``logo`` and ``link`` describe it on the public page. All three are
+    optional: a section without them renders as a plain heading.
     """
 
     __tablename__ = "role"
@@ -33,6 +38,11 @@ class Role(db.Model):
     name = db.Column(db.String(128), nullable=False)
     slug = db.Column(db.String(128), nullable=False, unique=True, index=True)
     order = db.Column(db.Integer, default=0)
+    description = db.Column(db.Text, default="")
+    # An image URL, stored the way TeamMember.photo is: usually a media
+    # library item picked in the admin, but any URL a seeder sets works too.
+    logo = db.Column(db.String(512), default="")
+    link = db.Column(db.String(512), default="")  # the section's website
 
     def __repr__(self):
         return f"Role<{self.slug}>"
