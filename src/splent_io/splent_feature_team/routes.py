@@ -6,13 +6,16 @@ from flask import (
     request,
     url_for,
 )
-from flask_login import login_required
 
 from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
+from splent_framework.decorators.decorators import role_required
 from splent_framework.db import db
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.utils.text import slugify
+
+# Only the panel's accounts manage this content (as in settings and theme).
+PANEL_ROLES = ("admin",)
 
 team_service = service_proxy("TeamService")
 
@@ -86,7 +89,7 @@ def _apply_roles(member, form):
 # ADMIN — members
 # =====================================================================
 @team_bp.route("/admin/team", methods=["GET"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_index():
     roles = team_service.roles()
     groups = {
@@ -105,7 +108,7 @@ def admin_index():
 
 
 @team_bp.route("/admin/team/new", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_new():
     if request.method == "POST":
         data = _member_form_to_data(request.form)
@@ -125,7 +128,7 @@ def admin_new():
 
 
 @team_bp.route("/admin/team/<int:member_id>/edit", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_edit(member_id):
     member = TeamMember.query.get_or_404(member_id)
     if request.method == "POST":
@@ -147,7 +150,7 @@ def admin_edit(member_id):
 
 
 @team_bp.route("/admin/team/<int:member_id>/delete", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_delete(member_id):
     member = TeamMember.query.get_or_404(member_id)
     name = member.name
@@ -161,7 +164,7 @@ def admin_delete(member_id):
 # ADMIN — roles
 # =====================================================================
 @team_bp.route("/admin/team/roles", methods=["GET", "POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_roles():
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
@@ -180,7 +183,7 @@ def admin_roles():
 
 
 @team_bp.route("/admin/team/roles/<int:role_id>/edit", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_role_edit(role_id):
     role = Role.query.get_or_404(role_id)
     name = (request.form.get("name") or "").strip()
@@ -193,7 +196,7 @@ def admin_role_edit(role_id):
 
 
 @team_bp.route("/admin/team/roles/<int:role_id>/delete", methods=["POST"])
-@login_required
+@role_required(*PANEL_ROLES)
 def admin_role_delete(role_id):
     role = Role.query.get_or_404(role_id)
     name = role.name
