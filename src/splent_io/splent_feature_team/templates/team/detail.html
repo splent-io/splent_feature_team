@@ -20,7 +20,7 @@
     </div>
     {% endif %}
 
-    {% if member.bio %}<div class="prose">{{ member.bio | safe }}</div>{% endif %}
+    {% if member.bio %}<div class="prose">{{ member.bio | rich_text }}</div>{% endif %}
 
     {% if member.links or member.link or member.email %}
     <h2 class="section-title">{{ _('Profiles and contact') }}</h2>

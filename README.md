@@ -12,7 +12,10 @@ product starts. What this feature provides and requires is listed in the
 
 A directory of people. `/team` lists the published members grouped by
 role, in the order of `Role.order`, and `/team/<slug>` shows one profile.
-A member can hold several roles and then appears under each of them.
+A member can hold several roles and then appears under each of them. A
+member's bio is stored HTML, and the profile draws it through the
+framework's `rich_text` filter, which keeps the formatting and drops
+scripts, event handlers and `javascript:` links.
 
 The panel manages it at `/admin/team` (members) and `/admin/team/roles`
 (roles). Only the panel's accounts reach those screens.
