@@ -135,3 +135,7 @@ msgstr "Descripción, logo y sitio web"
 #: src/splent_io/splent_feature_team/templates/team/admin/roles.html:73
 msgid "Details"
 msgstr "Detalles"
+
+#: src/splent_io/splent_feature_team/routes.py:52
+msgid "This member is not published and is not visible to the public."
+msgstr "Este miembro no está publicado y el público no lo ve."

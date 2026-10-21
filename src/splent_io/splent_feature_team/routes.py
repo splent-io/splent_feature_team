@@ -12,7 +12,7 @@ from flask_babel import gettext as _
 
 from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
-from splent_framework.decorators.decorators import role_required
+from splent_framework.decorators.decorators import has_role, role_required
 from splent_framework.db import db
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.utils.text import slugify
@@ -34,8 +34,23 @@ def index():
 @team_bp.route("/team/<slug>", methods=["GET"])
 def detail(slug):
     member = team_service.get_by_slug(slug)
-    if member is None:
+    # A member who is not published stays off the public site, as on the
+    # list. The accounts that open the panel's team screens still open the
+    # profile to check it, told that the public does not see it. Asking with
+    # the admin endpoint makes the preview follow an access policy another
+    # feature registers for those screens, and the slug in view_args lets
+    # that policy decide for each member. The notice is flashed for the
+    # shell to show, so it stays when a product overrides the template.
+    if member is None or not (
+        member.published
+        or has_role(*PANEL_ROLES, endpoint="team.admin_index", view_args={"slug": slug})
+    ):
         abort(404)
+    if not member.published:
+        flash(
+            _("This member is not published and is not visible to the public."),
+            "warning",
+        )
     return render_template("team/detail.html", member=member)
 
 

@@ -17,6 +17,10 @@ member's bio is stored HTML, and the profile draws it through the
 framework's `rich_text` filter, which keeps the formatting and drops
 scripts, event handlers and `javascript:` links.
 
+A member who is not published stays off both pages, and `/team/<slug>`
+answers 404 for them. The panel's accounts still open the profile to check
+it, with a notice that the public does not see it.
+
 The panel manages it at `/admin/team` (members) and `/admin/team/roles`
 (roles). Only the panel's accounts reach those screens.
 

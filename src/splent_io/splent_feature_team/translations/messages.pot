@@ -135,3 +135,7 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
+
+#: src/splent_io/splent_feature_team/routes.py:52
+msgid "This member is not published and is not visible to the public."
+msgstr ""
