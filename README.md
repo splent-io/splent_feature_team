@@ -24,6 +24,28 @@ it, with a notice that the public does not see it.
 The panel manages it at `/admin/team` (members) and `/admin/team/roles`
 (roles). Only the panel's accounts reach those screens.
 
+## Addresses
+
+The member's photo, website and profile links and the role's logo and
+website end up in a `src` or an `href` of the public pages, so the forms
+check them before they store them.
+
+| Address | Allowed |
+|---------|---------|
+| A member's photo, a role's logo | An `http://` or `https://` address, or a path on the site such as `/static/uploads/logo.png` |
+| A member's website and profile links, a role's website | An `http://` or `https://` address |
+
+A value that breaks a rule is refused with a message, nothing is saved,
+and the form comes back with what was typed. A photo, a logo or a website
+longer than its 512 character column is refused rather than cut, since a
+cut address points somewhere else. The member form has no website field,
+so saving it keeps the website a seeder set.
+
+A seeder writes the columns directly and is not checked. Every template
+draws a stored address through the framework's `safe_url` filter, so one
+that is not `http`, `https`, `mailto` or a path on the site renders as an
+empty `href` or `src` instead of running.
+
 ## Roles that stand for an organisation
 
 A role is a section of the page. When a product groups its people by
@@ -42,14 +64,9 @@ products that group by job (Faculty, Students, Staff) see no difference.
 In the panel, the Details button of each role on `/admin/team/roles` opens
 the full form, where the logo is picked from the media library.
 
-The form keeps what it saves safe to put in a link or an image on the public
-page. The website has to be an `http://` or `https://` address, and the
-logo too, or else a path on the site such as `/static/uploads/logo.png`,
-which is what the media library hands out. Neither can be longer than its
-512 character column. A value that breaks a rule is refused with a message
-on the form and the role keeps what it had, since cutting an address would
-point it somewhere else. A seeder writes the columns directly and is not
-checked.
+The form checks the logo and the website as described in
+[Addresses](#addresses), and a role whose details are refused keeps what it
+had.
 
 A product seeds its organisations with its own seeder, replacing this
 feature's sample data.

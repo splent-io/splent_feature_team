@@ -17,21 +17,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_team/routes.py:110
+#: src/splent_io/splent_feature_team/routes.py:167
 #, python-format
 msgid "The logo address can be at most %(max)d characters long."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:114
+#: src/splent_io/splent_feature_team/routes.py:176
 #, python-format
 msgid "The website address can be at most %(max)d characters long."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:121
+#: src/splent_io/splent_feature_team/routes.py:183
 msgid "The logo must be an address that starts with http:// or https://, or a path on this site that starts with /."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:124
+#: src/splent_io/splent_feature_team/routes.py:191
 msgid "The website must be an address that starts with http:// or https://."
 msgstr ""
 
@@ -138,4 +138,17 @@ msgstr ""
 
 #: src/splent_io/splent_feature_team/routes.py:52
 msgid "This member is not published and is not visible to the public."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:127
+msgid "Each link must be an address that starts with http:// or https://."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:172
+#, python-format
+msgid "The photo address can be at most %(max)d characters long."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:188
+msgid "The photo must be an address that starts with http:// or https://, or a path on this site that starts with /."
 msgstr ""

@@ -64,7 +64,7 @@
                         </form>
                         {% if r.logo or r.description %}
                         <div class="d-flex align-items-center gap-2 mt-2 text-muted small">
-                            {% if r.logo %}<img src="{{ r.logo }}" alt="" style="width:28px;height:28px;border-radius:4px;object-fit:contain;background:#f8f9fa">{% endif %}
+                            {% if r.logo %}<img src="{{ r.logo | safe_url }}" alt="" style="width:28px;height:28px;border-radius:4px;object-fit:contain;background:#f8f9fa">{% endif %}
                             {% if r.description %}<span>{{ r.description | truncate(90) }}</span>{% endif %}
                         </div>
                         {% endif %}

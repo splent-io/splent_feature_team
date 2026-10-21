@@ -240,9 +240,9 @@ def test_a_website_that_is_not_http_is_refused_with_a_form_error(test_client):
         },
     )
 
-    assert response.status_code == 302
-    assert response.location.endswith(f"/admin/team/roles/{role_id}/edit")
-    form = test_client.get(response.location).get_data(as_text=True)
+    # The form comes back with the message and with what was typed.
+    assert response.status_code == 200
+    form = response.get_data(as_text=True)
     assert (
         _translated(
             test_client,
@@ -250,6 +250,10 @@ def test_a_website_that_is_not_http_is_refused_with_a_form_error(test_client):
         )
         in form
     )
+    assert 'value="Renamed"' in form
+    assert 'value="5"' in form
+    assert ">New text</textarea>" in form
+    assert 'value="javascript:alert(document.cookie)"' in form
     role = _get(test_client, role_id)
     assert role.name == "University of Somewhere"
     assert role.order == 1

@@ -1,3 +1,4 @@
+from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 from flask import (
@@ -74,6 +75,12 @@ def _unique_slug(model, value, exclude_id=None):
 
 
 def _member_form_to_data(form):
+    """The member fields the form carries, read from it.
+
+    The form has no field for the member's website, so ``link`` is only
+    set when one is posted. Setting it from a missing field would wipe the
+    website a seeder or an import gave the member on every edit.
+    """
     links = []
     for line in (form.get("links") or "").splitlines():
         line = line.strip()
@@ -84,18 +91,50 @@ def _member_form_to_data(form):
             links.append({"label": label.strip(), "url": url.strip()})
         else:
             links.append({"label": "Link", "url": line})
-    return {
+    data = {
         "name": (form.get("name") or "").strip(),
         "position": (form.get("position") or "").strip(),
         "affiliation": (form.get("affiliation") or "").strip(),
         "email": (form.get("email") or "").strip(),
         "photo": (form.get("photo") or "").strip(),
-        "link": (form.get("link") or "").strip(),
         "bio": (form.get("bio") or "").strip(),
         "links": links,
         "order": int(form.get("order") or 0),
         "published": "published" in form,
     }
+    if "link" in form:
+        data["link"] = (form.get("link") or "").strip()
+    return data
+
+
+def _member_errors(data):
+    """Why the member in ``data`` cannot be stored, as messages for the form.
+
+    The photo, the website and every profile link end up in a src or an
+    href of the public pages, so they pass the checks the role's logo and
+    website pass: the photo may be an http or https address or a path on
+    this site, the website and the links an http or https address.
+    """
+    errors = [
+        error
+        for error in (
+            _url_error(field, data.get(field, "")) for field in ("photo", "link")
+        )
+        if error
+    ]
+    if any(not _is_web_address(link["url"]) for link in data["links"]):
+        errors.append(
+            _("Each link must be an address that starts with http:// or https://.")
+        )
+    return errors
+
+
+def _submitted_member(data, form):
+    """What the admin typed, for the form shown again after a refusal."""
+    ids = [int(x) for x in form.getlist("roles") if x]
+    return SimpleNamespace(
+        **data, roles=Role.query.filter(Role.id.in_(ids)).all() if ids else []
+    )
 
 
 def _apply_roles(member, form):
@@ -103,37 +142,50 @@ def _apply_roles(member, form):
     member.roles = Role.query.filter(Role.id.in_(ids)).all() if ids else []
 
 
-#: The width of the Role.logo and Role.link columns.
+#: The width of the Role.logo and Role.link columns, and of the
+#: TeamMember.photo and TeamMember.link ones.
 URL_MAX_LENGTH = 512
 
 
 def _url_error(field, value):
-    """Why ``value`` cannot be stored as the role's ``field``, or None.
+    """Why ``value`` cannot be stored as ``field``, or None.
 
-    The website must be an http or https address with a host. The logo may
-    also be a path on this site, which is what the media library hands out
-    (/static/uploads/...). Anything else, a javascript: or data: address
-    among them, would end up in an href or a src of the public page. A value
-    longer than the column is refused rather than cut, since a cut address
-    points somewhere else.
+    ``field`` is the role's ``logo`` or ``link`` or the member's ``photo``
+    or ``link``. A website (``link``) must be an http or https address with
+    a host. An image (``logo``, ``photo``) may also be a path on this site,
+    which is what the media library hands out (/static/uploads/...).
+    Anything else, a javascript: or data: address among them, would end up
+    in an href or a src of the public page. A value longer than the column
+    is refused rather than cut, since a cut address points somewhere else.
     """
     if not value:
         return None
+    image = field in ("logo", "photo")
     if len(value) > URL_MAX_LENGTH:
         if field == "logo":
             return _(
                 "The logo address can be at most %(max)d characters long.",
                 max=URL_MAX_LENGTH,
             )
+        if field == "photo":
+            return _(
+                "The photo address can be at most %(max)d characters long.",
+                max=URL_MAX_LENGTH,
+            )
         return _(
             "The website address can be at most %(max)d characters long.",
             max=URL_MAX_LENGTH,
         )
-    if _is_web_address(value) or (field == "logo" and _is_site_path(value)):
+    if _is_web_address(value) or (image and _is_site_path(value)):
         return None
     if field == "logo":
         return _(
             "The logo must be an address that starts with http:// or https://, "
+            "or a path on this site that starts with /."
+        )
+    if field == "photo":
+        return _(
+            "The photo must be an address that starts with http:// or https://, "
             "or a path on this site that starts with /."
         )
     return _("The website must be an address that starts with http:// or https://.")
@@ -194,6 +246,21 @@ def _apply_role_details(role, form):
     return []
 
 
+def _submitted_role(role, form):
+    """What the admin typed into the role form, for showing it again.
+
+    A field the form did not post keeps the role's stored value.
+    """
+    values = {
+        field: getattr(role, field)
+        for field in ("name", "order", "description", "logo", "link")
+    }
+    values.update(
+        {field: (form.get(field) or "").strip() for field in values if field in form}
+    )
+    return SimpleNamespace(id=role.id, **values)
+
+
 def _images():
     """Image-only media items offered in the logo picker."""
     return [m for m in service_proxy("MediaService").list_recent() if m.is_image]
@@ -221,6 +288,18 @@ def admin_index():
     )
 
 
+def _member_form_again(member, data, errors):
+    """The member form once more, with the errors and what was typed."""
+    for error in errors:
+        flash(error, "danger")
+    return render_template(
+        "team/admin/form.html",
+        member=member,
+        submitted=_submitted_member(data, request.form),
+        roles=team_service.roles(),
+    )
+
+
 @team_bp.route("/admin/team/new", methods=["GET", "POST"])
 @role_required(*PANEL_ROLES)
 def admin_new():
@@ -229,6 +308,9 @@ def admin_new():
         if not data["name"]:
             flash("Name is required.", "danger")
             return redirect(url_for("team.admin_new"))
+        errors = _member_errors(data)
+        if errors:
+            return _member_form_again(None, data, errors)
         data["slug"] = _unique_slug(TeamMember, data["name"])
         member = TeamMember(**data)
         _apply_roles(member, request.form)
@@ -250,6 +332,11 @@ def admin_edit(member_id):
         if not data["name"]:
             flash("Name is required.", "danger")
             return redirect(url_for("team.admin_edit", member_id=member_id))
+        errors = _member_errors(data)
+        if errors:
+            # Nothing is changed, and the form comes back with what was
+            # typed, so fixing the one address is all that is left to do.
+            return _member_form_again(member, data, errors)
         if data["name"] != member.name:
             data["slug"] = _unique_slug(TeamMember, data["name"], exclude_id=member.id)
         for key, value in data.items():
@@ -311,12 +398,17 @@ def admin_role_edit(role_id):
     name = (request.form.get("name") or "").strip()
     if name:
         # The details first: a rejected logo or website leaves the whole
-        # role as it was, and the admin lands back on its form.
+        # role as it was, and the form comes back with what was typed.
         errors = _apply_role_details(role, request.form)
         if errors:
             for error in errors:
                 flash(error, "danger")
-            return redirect(url_for("team.admin_role_edit", role_id=role.id))
+            return render_template(
+                "team/admin/role_form.html",
+                role=role,
+                submitted=_submitted_role(role, request.form),
+                media=_images(),
+            )
         role.name = name
         role.order = int(request.form.get("order") or role.order or 0)
         db.session.commit()

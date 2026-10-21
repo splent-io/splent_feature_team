@@ -15,14 +15,14 @@
     {%- if role.logo or role.description or role.link %}
     <header class="team-group">
         {% if role.logo %}
-        {% if role.link %}<a class="team-group__logo-link" href="{{ role.link }}" target="_blank" rel="noopener">{% endif %}
-        <img class="team-group__logo" src="{{ role.logo }}" alt="{{ role.name }}" loading="lazy">
+        {% if role.link %}<a class="team-group__logo-link" href="{{ role.link | safe_url }}" target="_blank" rel="noopener">{% endif %}
+        <img class="team-group__logo" src="{{ role.logo | safe_url }}" alt="{{ role.name }}" loading="lazy">
         {% if role.link %}</a>{% endif %}
         {% endif %}
         <div class="team-group__body">
             <h2 class="section-title">{{ role.name }}</h2>
             {% if role.description %}<p class="team-group__description">{{ role.description }}</p>{% endif %}
-            {% if role.link %}<a class="team-group__website" href="{{ role.link }}" target="_blank" rel="noopener">{{ role.link.split('://')[-1].rstrip('/') }}</a>{% endif %}
+            {% if role.link %}<a class="team-group__website" href="{{ role.link | safe_url }}" target="_blank" rel="noopener">{{ (role.link | safe_url).split('://')[-1].rstrip('/') }}</a>{% endif %}
         </div>
     </header>
     {%- else %}
@@ -33,7 +33,7 @@
         <article class="member-card">
             <a class="member-card__link" href="{{ url_for('team.detail', slug=m.slug) }}" aria-label="{{ m.name }}">
                 {% if m.photo %}
-                <img class="member-card__photo" src="{{ m.photo }}" alt="{{ m.name }}" loading="lazy">
+                <img class="member-card__photo" src="{{ m.photo | safe_url }}" alt="{{ m.name }}" loading="lazy">
                 {% else %}
                 <span class="member-card__placeholder" aria-hidden="true">{{ m.name[:1] | upper }}</span>
                 {% endif %}
@@ -44,9 +44,9 @@
                 {% if m.links or m.link or m.email %}
                 <div class="member-card__links">
                     {% for l in m.links %}
-                    <a href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+                    <a href="{{ l.url | safe_url }}" target="_blank" rel="noopener">{{ l.label }}</a>
                     {% endfor %}
-                    {% if m.link %}<a href="{{ m.link }}" target="_blank" rel="noopener">{{ _('Website') }}</a>{% endif %}
+                    {% if m.link %}<a href="{{ m.link | safe_url }}" target="_blank" rel="noopener">{{ _('Website') }}</a>{% endif %}
                     {% if m.email %}<a href="mailto:{{ m.email }}">{{ _('Email') }}</a>{% endif %}
                 </div>
                 {% endif %}

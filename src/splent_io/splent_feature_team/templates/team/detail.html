@@ -9,7 +9,7 @@
 {% block content %}
 <article class="container section member-detail">
     {% if member.photo %}
-    <img class="member-detail__photo" src="{{ member.photo }}" alt="{{ member.name }}" data-lightbox>
+    <img class="member-detail__photo" src="{{ member.photo | safe_url }}" alt="{{ member.name }}" data-lightbox>
     {% endif %}
 
     {% if member.roles %}
@@ -29,10 +29,10 @@
     {% if member.links or member.link %}
     <div class="member-links">
         {% for l in member.links %}
-        <a class="btn btn-ghost" href="{{ l.url }}" target="_blank" rel="noopener">{{ l.label }}</a>
+        <a class="btn btn-ghost" href="{{ l.url | safe_url }}" target="_blank" rel="noopener">{{ l.label }}</a>
         {% endfor %}
         {% if member.link %}
-        <a class="btn btn-ghost" href="{{ member.link }}" target="_blank" rel="noopener">{{ _('Website') }}</a>
+        <a class="btn btn-ghost" href="{{ member.link | safe_url }}" target="_blank" rel="noopener">{{ _('Website') }}</a>
         {% endif %}
     </div>
     {% endif %}

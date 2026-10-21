@@ -18,21 +18,21 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_team/routes.py:110
+#: src/splent_io/splent_feature_team/routes.py:167
 #, python-format
 msgid "The logo address can be at most %(max)d characters long."
 msgstr "La dirección del logo puede tener como mucho %(max)d caracteres."
 
-#: src/splent_io/splent_feature_team/routes.py:114
+#: src/splent_io/splent_feature_team/routes.py:176
 #, python-format
 msgid "The website address can be at most %(max)d characters long."
 msgstr "La dirección del sitio web puede tener como mucho %(max)d caracteres."
 
-#: src/splent_io/splent_feature_team/routes.py:121
+#: src/splent_io/splent_feature_team/routes.py:183
 msgid "The logo must be an address that starts with http:// or https://, or a path on this site that starts with /."
 msgstr "El logo tiene que ser una dirección que empiece por http:// o https://, o una ruta de este sitio que empiece por /."
 
-#: src/splent_io/splent_feature_team/routes.py:124
+#: src/splent_io/splent_feature_team/routes.py:191
 msgid "The website must be an address that starts with http:// or https://."
 msgstr "El sitio web tiene que ser una dirección que empiece por http:// o https://."
 
@@ -139,3 +139,16 @@ msgstr "Detalles"
 #: src/splent_io/splent_feature_team/routes.py:52
 msgid "This member is not published and is not visible to the public."
 msgstr "Este miembro no está publicado y el público no lo ve."
+
+#: src/splent_io/splent_feature_team/routes.py:127
+msgid "Each link must be an address that starts with http:// or https://."
+msgstr "Cada enlace tiene que ser una dirección que empiece por http:// o https://."
+
+#: src/splent_io/splent_feature_team/routes.py:172
+#, python-format
+msgid "The photo address can be at most %(max)d characters long."
+msgstr "La dirección de la foto puede tener como mucho %(max)d caracteres."
+
+#: src/splent_io/splent_feature_team/routes.py:188
+msgid "The photo must be an address that starts with http:// or https://, or a path on this site that starts with /."
+msgstr "La foto tiene que ser una dirección que empiece por http:// o https://, o una ruta de este sitio que empiece por /."

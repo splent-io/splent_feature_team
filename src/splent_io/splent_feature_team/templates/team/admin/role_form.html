@@ -4,6 +4,9 @@
 {% block title %}{{ _('Edit role') }}{% endblock %}
 
 {% block content %}
+{#- After a refusal the form shows what was typed (submitted). The current
+    logo above the picker is still the stored one. #}
+{%- set values = submitted or role %}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
     <div>
         <h1 class="h3 mb-0">{{ _('Edit role') }}</h1>
@@ -24,31 +27,31 @@
         <div class="row g-3">
             <div class="col-md-8">
                 <label class="form-label" for="role-name">{{ _('Name') }} *</label>
-                <input id="role-name" name="name" class="form-control" required value="{{ role.name }}">
+                <input id="role-name" name="name" class="form-control" required value="{{ values.name }}">
             </div>
             <div class="col-md-4">
                 <label class="form-label" for="role-order">{{ _('Order') }}</label>
-                <input id="role-order" name="order" type="number" class="form-control" value="{{ role.order or 0 }}">
+                <input id="role-order" name="order" type="number" class="form-control" value="{{ values.order or 0 }}">
             </div>
             <div class="col-12">
                 <label class="form-label" for="role-description">{{ _('Description') }}</label>
-                <textarea id="role-description" name="description" class="form-control" rows="4">{{ role.description or '' }}</textarea>
+                <textarea id="role-description" name="description" class="form-control" rows="4">{{ values.description or '' }}</textarea>
                 <div class="form-text">{{ _('Optional. Useful when the role stands for an organisation, such as a university or a partner lab.') }}</div>
             </div>
             <div class="col-12">
                 <label class="form-label" for="role-link">{{ _('Website URL') }}</label>
-                <input id="role-link" name="link" type="url" class="form-control" value="{{ role.link or '' }}" placeholder="https://example.org">
+                <input id="role-link" name="link" type="url" class="form-control" value="{{ values.link or '' }}" placeholder="https://example.org">
                 <div class="form-text">{{ _('Optional. Links the logo and shows the address under the description.') }}</div>
             </div>
             <div class="col-12">
                 <label class="form-label">{{ _('Logo') }}</label>
                 {% if role.logo %}
                 <div class="d-flex align-items-center gap-2 mb-2">
-                    <img src="{{ role.logo }}" alt="" style="width:64px;height:64px;border-radius:6px;object-fit:contain;background:#f8f9fa">
+                    <img src="{{ role.logo | safe_url }}" alt="" style="width:64px;height:64px;border-radius:6px;object-fit:contain;background:#f8f9fa">
                     <span class="text-muted small">{{ _('Current logo') }}</span>
                 </div>
                 {% endif %}
-                {{ media_picker("logo", role.logo, media, value_attr="url") }}
+                {{ media_picker("logo", values.logo, media, value_attr="url") }}
                 <div class="form-text">{{ _('Pick a logo from the media library. Upload new logos in /admin/media.') }}</div>
             </div>
         </div>
