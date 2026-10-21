@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "splent_feature_team"
-version = "0.5.0"
+version = "0.6.0"
 readme = "README.md"
 requires-python = ">=3.13"
 license = "LGPL-3.0-or-later"
@@ -30,9 +30,10 @@ exclude = ["*.tests", "*.tests.*"]
 cli_version = "1.11.0"
 
 # ── Feature Contract (auto-generated) ────────────────────────────────────────
-# Do not edit manually — re-run `splent feature:contract --write` to refresh.
-# Preserved across refreshes: description, category, tags, env,
-# requires.features_manual (dependencies invisible to static analysis)
+# Run `splent feature:contract --write` to refresh it from the source.
+# A refresh keeps description, category, tags, env,
+# requires.features_manual (dependencies invisible to static analysis),
+# requires.features_optional (what the scan infers is added to it)
 # and provides.routes_manual (routes built from configuration at
 # registration time, which have no literal path to find in source).
 [tool.splent.contract]
