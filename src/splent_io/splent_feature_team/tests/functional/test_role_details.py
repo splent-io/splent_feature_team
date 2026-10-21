@@ -5,6 +5,9 @@ description, a logo and a website. The three are optional, and a role
 without them renders exactly as before.
 """
 
+from flask_babel import gettext
+from markupsafe import escape
+
 from splent_framework.db import db
 from splent_io.splent_feature_auth.repositories import UserRepository
 from splent_io.splent_feature_media.models import MediaItem
@@ -38,6 +41,16 @@ def _role(test_client, name="University of Somewhere", member=True, **details):
 def _get(test_client, role_id):
     with test_client.application.app_context():
         return db.session.get(Role, role_id)
+
+
+def _translated(test_client, message, **variables):
+    """``message`` in the language the product answers in, as a page shows it.
+
+    The panel speaks the product's language, Spanish in some products, so
+    a test that looks for an English message would only pass in the others.
+    """
+    with test_client.application.test_request_context():
+        return str(escape(gettext(message, **variables)))
 
 
 # =====================================================================
@@ -230,7 +243,13 @@ def test_a_website_that_is_not_http_is_refused_with_a_form_error(test_client):
     assert response.status_code == 302
     assert response.location.endswith(f"/admin/team/roles/{role_id}/edit")
     form = test_client.get(response.location).get_data(as_text=True)
-    assert "The website must be an address that starts with http://" in form
+    assert (
+        _translated(
+            test_client,
+            "The website must be an address that starts with http:// or https://.",
+        )
+        in form
+    )
     role = _get(test_client, role_id)
     assert role.name == "University of Somewhere"
     assert role.order == 1
@@ -253,7 +272,11 @@ def test_a_logo_longer_than_its_column_is_refused_with_a_form_error(test_client)
         follow_redirects=True,
     )
 
-    assert "at most 512 characters" in response.get_data(as_text=True)
+    assert _translated(
+        test_client,
+        "The logo address can be at most %(max)d characters long.",
+        max=512,
+    ) in response.get_data(as_text=True)
     assert _get(test_client, role_id).logo == "/static/uploads/keep.png"
 
 
@@ -266,6 +289,9 @@ def test_a_new_role_with_a_bad_address_is_not_created(test_client):
         follow_redirects=True,
     )
 
-    assert "The website must be an address" in response.get_data(as_text=True)
+    assert _translated(
+        test_client,
+        "The website must be an address that starts with http:// or https://.",
+    ) in response.get_data(as_text=True)
     with test_client.application.app_context():
         assert Role.query.filter_by(slug="partner-lab").first() is None
