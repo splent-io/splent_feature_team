@@ -1,3 +1,5 @@
+from urllib.parse import urlsplit
+
 from flask import (
     abort,
     flash,
@@ -6,6 +8,7 @@ from flask import (
     request,
     url_for,
 )
+from flask_babel import gettext as _
 
 from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
@@ -85,6 +88,67 @@ def _apply_roles(member, form):
     member.roles = Role.query.filter(Role.id.in_(ids)).all() if ids else []
 
 
+#: The width of the Role.logo and Role.link columns.
+URL_MAX_LENGTH = 512
+
+
+def _url_error(field, value):
+    """Why ``value`` cannot be stored as the role's ``field``, or None.
+
+    The website must be an http or https address with a host. The logo may
+    also be a path on this site, which is what the media library hands out
+    (/static/uploads/...). Anything else, a javascript: or data: address
+    among them, would end up in an href or a src of the public page. A value
+    longer than the column is refused rather than cut, since a cut address
+    points somewhere else.
+    """
+    if not value:
+        return None
+    if len(value) > URL_MAX_LENGTH:
+        if field == "logo":
+            return _(
+                "The logo address can be at most %(max)d characters long.",
+                max=URL_MAX_LENGTH,
+            )
+        return _(
+            "The website address can be at most %(max)d characters long.",
+            max=URL_MAX_LENGTH,
+        )
+    if _is_web_address(value) or (field == "logo" and _is_site_path(value)):
+        return None
+    if field == "logo":
+        return _(
+            "The logo must be an address that starts with http:// or https://, "
+            "or a path on this site that starts with /."
+        )
+    return _("The website must be an address that starts with http:// or https://.")
+
+
+def _has_control_characters(value):
+    return any(ord(char) < 32 or ord(char) == 127 for char in value)
+
+
+def _is_web_address(value):
+    if _has_control_characters(value):
+        return False
+    try:
+        parts = urlsplit(value)
+    except ValueError:  # an unclosed [ in the host, say
+        return False
+    return parts.scheme.lower() in ("http", "https") and bool(parts.netloc)
+
+
+def _is_site_path(value):
+    # "//host/x" and "/\host/x" leave the site in a browser, so they are
+    # not paths on it.
+    return (
+        value.startswith("/")
+        and not value.startswith("//")
+        and "\\" not in value
+        and not _has_control_characters(value)
+    )
+
+
 def _apply_role_details(role, form):
     """Copy the optional section details the form carries onto ``role``.
 
@@ -93,10 +157,26 @@ def _apply_role_details(role, form):
     or a logo set on the full form. The logo picker posts nothing when none
     of its options is checked, which happens for a logo a seeder set from
     outside the media library, so that logo is kept as well.
+
+    Returns the problems found with the logo and the website, as messages
+    for the form. When there is any, ``role`` is left as it was, so a
+    rejected form changes nothing.
     """
-    for field in ("description", "logo", "link"):
-        if field in form:
-            setattr(role, field, (form.get(field) or "").strip())
+    values = {
+        field: (form.get(field) or "").strip()
+        for field in ("description", "logo", "link")
+        if field in form
+    }
+    errors = []
+    for field in ("logo", "link"):
+        error = _url_error(field, values.get(field, ""))
+        if error:
+            errors.append(error)
+    if errors:
+        return errors
+    for field, value in values.items():
+        setattr(role, field, value)
+    return []
 
 
 def _images():
@@ -193,7 +273,11 @@ def admin_roles():
                 slug=_unique_slug(Role, name),
                 order=int(request.form.get("order") or 0),
             )
-            _apply_role_details(role, request.form)
+            errors = _apply_role_details(role, request.form)
+            if errors:
+                for error in errors:
+                    flash(error, "danger")
+                return redirect(url_for("team.admin_roles"))
             db.session.add(role)
             db.session.commit()
             flash(f"Created role “{name}”.", "success")
@@ -211,9 +295,15 @@ def admin_role_edit(role_id):
         return render_template("team/admin/role_form.html", role=role, media=_images())
     name = (request.form.get("name") or "").strip()
     if name:
+        # The details first: a rejected logo or website leaves the whole
+        # role as it was, and the admin lands back on its form.
+        errors = _apply_role_details(role, request.form)
+        if errors:
+            for error in errors:
+                flash(error, "danger")
+            return redirect(url_for("team.admin_role_edit", role_id=role.id))
         role.name = name
         role.order = int(request.form.get("order") or role.order or 0)
-        _apply_role_details(role, request.form)
         db.session.commit()
         flash("Role updated.", "success")
     return redirect(url_for("team.admin_roles"))

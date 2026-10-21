@@ -208,3 +208,64 @@ def test_a_new_role_takes_a_description_when_given(test_client):
         faculty = Role.query.filter_by(slug="faculty").one()
         assert lab.description == "Joint research"
         assert not faculty.description and not faculty.logo and not faculty.link
+
+
+# =====================================================================
+# Addresses the public page would put in an href or a src
+# =====================================================================
+def test_a_website_that_is_not_http_is_refused_with_a_form_error(test_client):
+    role_id = _role(test_client, link="https://keep.example")
+    _sign_in(test_client)
+
+    response = test_client.post(
+        f"/admin/team/roles/{role_id}/edit",
+        data={
+            "name": "Renamed",
+            "order": "5",
+            "description": "New text",
+            "link": "javascript:alert(document.cookie)",
+        },
+    )
+
+    assert response.status_code == 302
+    assert response.location.endswith(f"/admin/team/roles/{role_id}/edit")
+    form = test_client.get(response.location).get_data(as_text=True)
+    assert "The website must be an address that starts with http://" in form
+    role = _get(test_client, role_id)
+    assert role.name == "University of Somewhere"
+    assert role.order == 1
+    assert role.description != "New text"
+    assert role.link == "https://keep.example"
+    html = test_client.get("/team").get_data(as_text=True)
+    assert "javascript:" not in html
+
+
+def test_a_logo_longer_than_its_column_is_refused_with_a_form_error(test_client):
+    role_id = _role(test_client, logo="/static/uploads/keep.png")
+    _sign_in(test_client)
+
+    response = test_client.post(
+        f"/admin/team/roles/{role_id}/edit",
+        data={
+            "name": "University of Somewhere",
+            "logo": "https://cdn.example.org/" + "a" * 600 + ".png",
+        },
+        follow_redirects=True,
+    )
+
+    assert "at most 512 characters" in response.get_data(as_text=True)
+    assert _get(test_client, role_id).logo == "/static/uploads/keep.png"
+
+
+def test_a_new_role_with_a_bad_address_is_not_created(test_client):
+    _sign_in(test_client)
+
+    response = test_client.post(
+        "/admin/team/roles",
+        data={"name": "Partner Lab", "order": "1", "link": "javascript:alert(1)"},
+        follow_redirects=True,
+    )
+
+    assert "The website must be an address" in response.get_data(as_text=True)
+    with test_client.application.app_context():
+        assert Role.query.filter_by(slug="partner-lab").first() is None

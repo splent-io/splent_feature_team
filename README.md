@@ -35,6 +35,15 @@ products that group by job (Faculty, Students, Staff) see no difference.
 In the panel, the Details button of each role on `/admin/team/roles` opens
 the full form, where the logo is picked from the media library.
 
+The form keeps what it saves safe to put in a link or an image on the public
+page. The website has to be an `http://` or `https://` address, and the
+logo too, or else a path on the site such as `/static/uploads/logo.png`,
+which is what the media library hands out. Neither can be longer than its
+512 character column. A value that breaks a rule is refused with a message
+on the form and the role keeps what it had, since cutting an address would
+point it somewhere else. A seeder writes the columns directly and is not
+checked.
+
 A product seeds its organisations with its own seeder, replacing this
 feature's sample data.
 
