@@ -131,6 +131,24 @@ A product that wants other markup for the page overrides
 `team/list.html` in its own templates. Each group is a `Role` with
 `description`, `logo` and `link` next to its `name`.
 
+## Configuration
+
+Declared in `[tool.splent.config]`. A product overrides it in its own
+`[tool.splent.config]`.
+
+| Key | Default | What it does |
+|-----|---------|--------------|
+| `TEAM_SHOW_EMPTY_ROLES` | `false` | Lists on `/team` the roles with no published member too, each with its heading, logo and description and no people. For a product whose roles stand for organisations. |
+
+```toml
+# the product's pyproject.toml
+[tool.splent.config]
+TEAM_SHOW_EMPTY_ROLES = true
+```
+
+`team/list.html` gets those roles in `groups` with an empty list of
+members, so a product that overrides it finds them there as well.
+
 ## Use it in a product
 
 ```bash

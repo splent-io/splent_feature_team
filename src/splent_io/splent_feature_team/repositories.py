@@ -38,11 +38,12 @@ class TeamRepository(BaseRepository):
     def roles(self) -> list[Role]:
         return Role.query.order_by(Role.order.asc(), Role.name.asc()).all()
 
-    def grouped(self) -> dict[Role, list[TeamMember]]:
+    def grouped(self, include_empty: bool = False) -> dict[Role, list[TeamMember]]:
         """Published members grouped by role, roles ordered by ``Role.order``.
 
         A member holding several roles appears under each of them. Roles with no
-        published members are skipped.
+        published members are skipped, unless ``include_empty`` keeps them with
+        an empty list.
         """
         grouped: dict[Role, list[TeamMember]] = {}
         for role in self.roles():
@@ -50,6 +51,6 @@ class TeamRepository(BaseRepository):
                 (m for m in role.members if m.published),
                 key=lambda m: (m.order, m.name),
             )
-            if members:
+            if members or include_empty:
                 grouped[role] = members
         return grouped

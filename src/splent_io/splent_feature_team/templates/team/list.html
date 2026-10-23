@@ -28,6 +28,9 @@
     {%- else %}
     <h2 class="section-title">{{ role.name }}</h2>
     {%- endif %}
+    {#- Only a product that sets TEAM_SHOW_EMPTY_ROLES lists a role with
+        nobody published, and then shows it without an empty grid. #}
+    {%- if members %}
     <div class="member-grid">
         {% for m in members %}
         <article class="member-card">
@@ -54,6 +57,7 @@
         </article>
         {% endfor %}
     </div>
+    {%- endif %}
     {% else %}
     <p class="card__text">{{ _('No team members yet.') }}</p>
     {% endfor %}

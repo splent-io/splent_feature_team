@@ -3,6 +3,7 @@ from urllib.parse import urlsplit
 
 from flask import (
     abort,
+    current_app,
     flash,
     redirect,
     render_template,
@@ -29,7 +30,10 @@ team_service = service_proxy("TeamService")
 # =====================================================================
 @team_bp.route("/team", methods=["GET"])
 def index():
-    return render_template("team/list.html", groups=team_service.grouped())
+    groups = team_service.grouped(
+        include_empty=current_app.config.get("TEAM_SHOW_EMPTY_ROLES", False)
+    )
+    return render_template("team/list.html", groups=groups)
 
 
 @team_bp.route("/team/<slug>", methods=["GET"])

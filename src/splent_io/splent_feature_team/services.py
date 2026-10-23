@@ -7,8 +7,8 @@ class TeamService(BaseService):
     def __init__(self):
         super().__init__(TeamRepository())
 
-    def grouped(self):
-        return self.repository.grouped()
+    def grouped(self, include_empty=False):
+        return self.repository.grouped(include_empty=include_empty)
 
     def get_by_slug(self, slug):
         return self.repository.get_by_slug(slug)
