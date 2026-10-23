@@ -14,8 +14,10 @@ dependencies = [
     # has_role, which hides the admin link from the accounts the panel
     # refuses, lives in the framework since 1.19.0, and the rich_text
     # filter the profile draws a member's stored bio with since 1.20.0. So
-    # does the safe_url filter the pages draw the stored addresses with.
-    "splent_framework>=1.20.0",
+    # does the safe_url filter the pages draw the stored addresses with,
+    # and shell(), which the pages extend. The site section the Team entry
+    # of the menu registry goes in arrived in 1.21.0.
+    "splent_framework>=1.21.0",
 ]
 
 [tool.setuptools]
@@ -62,7 +64,7 @@ signals  = []
 
 [tool.splent.contract.extensible]
 services  = ["TeamService"]
-templates = ["team/admin/form.html", "team/admin/list.html", "team/admin/role_form.html", "team/admin/roles.html", "team/detail.html", "team/index.html", "team/list.html"]
+templates = ["team/admin/form.html", "team/admin/list.html", "team/admin/role_form.html", "team/admin/roles.html", "team/detail.html", "team/list.html"]
 models    = ["Role", "TeamMember"]
 hooks     = ["layout.authenticated_sidebar"]
 routes    = true

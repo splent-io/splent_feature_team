@@ -6,7 +6,12 @@ from splent_io.splent_feature_team.routes import PANEL_ROLES
 
 
 def team_admin_link():
-    """Sidebar entry for the Team management screen (the WP-plugin pattern)."""
+    """Sidebar entry for the Team management screen (the WP-plugin pattern).
+
+    The menu registry has it too, as team_admin (see register_menus). This
+    hook stays for one minor, for the shells that still fill their sidebar
+    from layout.authenticated_sidebar; a shell draws one or the other.
+    """
     if not has_role(*PANEL_ROLES):
         return ""
     active = (

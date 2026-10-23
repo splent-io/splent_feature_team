@@ -24,6 +24,28 @@ it, with a notice that the public does not see it.
 The panel manages it at `/admin/team` (members) and `/admin/team/roles`
 (roles). Only the panel's accounts reach those screens.
 
+The public pages extend `shell('public')` and the panel's screens
+`shell('app')`, so a product that points a shell at another layout
+(`SPLENT_SHELL_PUBLIC`, `SPLENT_SHELL_APP`) moves them with it.
+
+## Menus
+
+team registers two entries in the framework's menu registry.
+
+| Key | Section | Order | Icon | Opens | Shown to |
+|-----|---------|-------|------|-------|----------|
+| `team` | `site` | 50 | `users` | `/team`, and is current on a profile too | Everyone |
+| `team_admin` | `admin` | 70 | `user-check` | `/admin/team`, current on every panel screen | The panel's accounts |
+
+`team_admin` names no roles: it takes the ones `role_required` asks for on
+the panel's screens. A product hides or reorders either by key in its
+`[tool.splent.layout.menu]`.
+
+For one minor the panel link is still drawn in
+`layout.authenticated_sidebar` as well, for the shells that fill their
+sidebar from hooks. A shell draws the registry or those slots, never both,
+or the link shows twice.
+
 ## Addresses
 
 The member's photo, website and profile links and the role's logo and
