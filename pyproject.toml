@@ -79,3 +79,14 @@ TEAM_SHOW_EMPTY_ROLES = false
 # word "Email", which keeps the card's row of links short, true the address
 # itself.
 TEAM_CARD_EMAIL_ADDRESS = false
+
+# ── Parameters ────────────────────────────────────────────────────────────
+# The type of each key above, which product:validate checks a product's
+# value against and the framework (1.22.0 and later) resolves at boot:
+# default < product < environment, a value that is not true or false
+# stopping the start instead of falling back to the default. An older
+# framework ignores it. derivation: the product decides it, and an
+# environment that changes it is drift.
+[tool.splent.config_schema]
+TEAM_SHOW_EMPTY_ROLES = { type = "bool", bind = "derivation", help = "Whether /team also lists the roles with no published member." }
+TEAM_CARD_EMAIL_ADDRESS = { type = "bool", bind = "derivation", help = "Whether a member's card shows the address itself instead of the word Email." }
