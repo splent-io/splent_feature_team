@@ -172,6 +172,13 @@
     text-decoration: underline;
 }
 
+/* The address itself (TEAM_CARD_EMAIL_ADDRESS) is written as it is typed,
+   not in the capitals of the labels beside it. */
+.member-card .member-card__links a.member-card__email {
+    letter-spacing: normal;
+    text-transform: none;
+}
+
 /* ── Section header for a role that stands for an organisation ──────────────
    Only rendered when the role has a logo, a description or a website; a plain
    role keeps the bare .section-title heading above. */

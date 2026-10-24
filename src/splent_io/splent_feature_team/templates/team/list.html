@@ -50,7 +50,12 @@
                     <a href="{{ l.url | safe_url }}" target="_blank" rel="noopener">{{ l.label }}</a>
                     {% endfor %}
                     {% if m.link %}<a href="{{ m.link | safe_url }}" target="_blank" rel="noopener">{{ _('Website') }}</a>{% endif %}
-                    {% if m.email %}<a href="mailto:{{ m.email }}">{{ _('Email') }}</a>{% endif %}
+                    {#- The word, or the address itself when the product
+                        sets TEAM_CARD_EMAIL_ADDRESS. #}
+                    {% if m.email %}
+                    {% if config.TEAM_CARD_EMAIL_ADDRESS %}<a class="member-card__email" href="mailto:{{ m.email }}">{{ m.email }}</a>
+                    {% else %}<a href="mailto:{{ m.email }}">{{ _('Email') }}</a>{% endif %}
+                    {% endif %}
                 </div>
                 {% endif %}
             </div>

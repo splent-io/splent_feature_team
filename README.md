@@ -133,17 +133,19 @@ A product that wants other markup for the page overrides
 
 ## Configuration
 
-Declared in `[tool.splent.config]`. A product overrides it in its own
+Declared in `[tool.splent.config]`. A product overrides them in its own
 `[tool.splent.config]`.
 
 | Key | Default | What it does |
 |-----|---------|--------------|
 | `TEAM_SHOW_EMPTY_ROLES` | `false` | Lists on `/team` the roles with no published member too, each with its heading, logo and description and no people. For a product whose roles stand for organisations. |
+| `TEAM_CARD_EMAIL_ADDRESS` | `false` | What a member's card on `/team` shows for the member's address. `false` the word "Email", which keeps the card's row of links short; `true` the address itself, linked the same way. The member's own page always shows the address. |
 
 ```toml
 # the product's pyproject.toml
 [tool.splent.config]
 TEAM_SHOW_EMPTY_ROLES = true
+TEAM_CARD_EMAIL_ADDRESS = true
 ```
 
 `team/list.html` gets those roles in `groups` with an empty list of

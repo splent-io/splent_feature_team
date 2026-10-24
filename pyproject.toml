@@ -59,7 +59,7 @@ hello = { usage = "", help = "Example command \u2014 replace with your own." }
 [tool.splent.contract.requires]
 features = ["media"]
 features_manual = ["media"]
-env_vars = ["TEAM_SHOW_EMPTY_ROLES"]
+env_vars = ["TEAM_CARD_EMAIL_ADDRESS", "TEAM_SHOW_EMPTY_ROLES"]
 signals  = []
 
 [tool.splent.contract.extensible]
@@ -75,3 +75,7 @@ routes    = true
 # whose roles stand for organisations turns it on, so each one keeps its
 # heading, logo and description.
 TEAM_SHOW_EMPTY_ROLES = false
+# What a member's card on /team shows for the member's address: false the
+# word "Email", which keeps the card's row of links short, true the address
+# itself.
+TEAM_CARD_EMAIL_ADDRESS = false
