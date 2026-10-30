@@ -118,8 +118,9 @@ def test_the_member_delete_confirm_reads_a_quoted_name_as_data(test_client):
     response = test_client.get("/admin/team")
     assert response.status_code == 200
     form = _form(response.get_data(as_text=True), f"/admin/team/{member_id}/delete")
-    # The script is the same whatever the name, and the name is its text.
-    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    # The framework's data-confirm asks, with the name as its text; the page
+    # runs no handler of its own.
+    assert "onsubmit" not in form
     assert form["data-confirm"] == f"Remove {NAME}?"
 
 
@@ -130,5 +131,5 @@ def test_the_role_delete_confirm_reads_a_quoted_name_as_data(test_client):
     assert response.status_code == 200
     html = response.get_data(as_text=True)
     form = _form(html, f"/admin/team/roles/{role_id}/delete")
-    assert form["onsubmit"] == "return confirm(this.dataset.confirm)"
+    assert "onsubmit" not in form
     assert form["data-confirm"] == f"Delete role {ROLE}?"
