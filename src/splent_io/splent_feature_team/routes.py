@@ -2,7 +2,6 @@ from types import SimpleNamespace
 from urllib.parse import urlsplit
 
 from flask import (
-    abort,
     current_app,
     flash,
     redirect,
@@ -14,13 +13,14 @@ from flask_babel import gettext as _
 
 from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
-from splent_framework.decorators.decorators import has_role, role_required
+from splent_framework.content import public_or_preview, unique_slug
+from splent_framework.decorators.decorators import role_required
 from splent_framework.db import db
+from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.utils.text import slugify
+from splent_framework.utils.form_helpers import form_int
 
-# Only the panel's accounts manage this content (as in settings and theme).
-PANEL_ROLES = ("admin",)
 
 team_service = service_proxy("TeamService")
 
@@ -46,16 +46,14 @@ def detail(slug):
     # feature registers for those screens, and the slug in view_args lets
     # that policy decide for each member. The notice is flashed for the
     # shell to show, so it stays when a product overrides the template.
-    if member is None or not (
-        member.published
-        or has_role(*PANEL_ROLES, endpoint="team.admin_index", view_args={"slug": slug})
-    ):
-        abort(404)
-    if not member.published:
-        flash(
-            _("This member is not published and is not visible to the public."),
-            "warning",
-        )
+    public_or_preview(
+        member,
+        member is not None and member.published,
+        endpoint="team.admin_index",
+        view_args={"slug": slug},
+        notice=_("This member is not published and is not visible to the public."),
+        roles=PANEL_ROLES,
+    )
     return render_template("team/detail.html", member=member)
 
 
@@ -67,15 +65,7 @@ def _slugify(value):
 
 
 def _unique_slug(model, value, exclude_id=None):
-    base = _slugify(value)
-    slug, i = base, 2
-    while True:
-        q = model.query.filter_by(slug=slug)
-        if exclude_id:
-            q = q.filter(model.id != exclude_id)
-        if not q.first():
-            return slug
-        slug, i = f"{base}-{i}", i + 1
+    return unique_slug(model, value, exclude_id, fallback="member")
 
 
 def _member_form_to_data(form):
@@ -103,7 +93,7 @@ def _member_form_to_data(form):
         "photo": (form.get("photo") or "").strip(),
         "bio": (form.get("bio") or "").strip(),
         "links": links,
-        "order": int(form.get("order") or 0),
+        "order": form_int(form, "order"),
         "published": "published" in form,
     }
     if "link" in form:
@@ -310,7 +300,7 @@ def admin_new():
     if request.method == "POST":
         data = _member_form_to_data(request.form)
         if not data["name"]:
-            flash("Name is required.", "danger")
+            flash(_("Name is required."), "danger")
             return redirect(url_for("team.admin_new"))
         errors = _member_errors(data)
         if errors:
@@ -334,7 +324,7 @@ def admin_edit(member_id):
     if request.method == "POST":
         data = _member_form_to_data(request.form)
         if not data["name"]:
-            flash("Name is required.", "danger")
+            flash(_("Name is required."), "danger")
             return redirect(url_for("team.admin_edit", member_id=member_id))
         errors = _member_errors(data)
         if errors:
@@ -377,7 +367,7 @@ def admin_roles():
             role = Role(
                 name=name,
                 slug=_unique_slug(Role, name),
-                order=int(request.form.get("order") or 0),
+                order=form_int(request.form, "order"),
             )
             errors = _apply_role_details(role, request.form)
             if errors:
@@ -414,9 +404,9 @@ def admin_role_edit(role_id):
                 media=_images(),
             )
         role.name = name
-        role.order = int(request.form.get("order") or role.order or 0)
+        role.order = form_int(request.form, "order", default=role.order or 0)
         db.session.commit()
-        flash("Role updated.", "success")
+        flash(_("Role updated."), "success")
     return redirect(url_for("team.admin_roles"))
 
 

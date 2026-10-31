@@ -2,7 +2,7 @@ from flask import request, url_for
 
 from splent_framework.decorators.decorators import has_role
 from splent_framework.hooks.template_hooks import register_template_hook
-from splent_io.splent_feature_team.routes import PANEL_ROLES
+from splent_framework.roles import PANEL_ROLES
 
 
 def team_admin_link():

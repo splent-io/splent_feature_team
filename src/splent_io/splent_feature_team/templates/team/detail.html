@@ -1,4 +1,5 @@
 {% extends shell('public') %}
+{% set meta_description = member.bio | summary %}
 
 {% block title %}{{ member.name }} — {{ site.name }}{% endblock %}
 
