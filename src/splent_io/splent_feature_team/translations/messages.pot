@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-10-21 02:22+0200\n"
+"POT-Creation-Date: 2026-10-31 18:14+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,45 +17,78 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Generated-By: Babel 2.18.0\n"
 
-#: src/splent_io/splent_feature_team/routes.py:167
+#: src/splent_io/splent_feature_team/__init__.py:37
+#: src/splent_io/splent_feature_team/__init__.py:46
+#: src/splent_io/splent_feature_team/templates/team/list.html:3
+#: src/splent_io/splent_feature_team/templates/team/list.html:6
+msgid "Team"
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:54
+msgid "This member is not published and is not visible to the public."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:121
+msgid "Each link must be an address that starts with http:// or https://."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:161
 #, python-format
 msgid "The logo address can be at most %(max)d characters long."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:176
+#: src/splent_io/splent_feature_team/routes.py:166
+#, python-format
+msgid "The photo address can be at most %(max)d characters long."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:170
 #, python-format
 msgid "The website address can be at most %(max)d characters long."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:183
-msgid "The logo must be an address that starts with http:// or https://, or a path on this site that starts with /."
+#: src/splent_io/splent_feature_team/routes.py:177
+msgid ""
+"The logo must be an address that starts with http:// or https://, or a "
+"path on this site that starts with /."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/routes.py:191
+#: src/splent_io/splent_feature_team/routes.py:182
+msgid ""
+"The photo must be an address that starts with http:// or https://, or a "
+"path on this site that starts with /."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:185
 msgid "The website must be an address that starts with http:// or https://."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/detail.html:26
+#: src/splent_io/splent_feature_team/routes.py:303
+#: src/splent_io/splent_feature_team/routes.py:327
+msgid "Name is required."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/routes.py:409
+msgid "Role updated."
+msgstr ""
+
+#: src/splent_io/splent_feature_team/templates/team/detail.html:27
 msgid "Profiles and contact"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/detail.html:35
-#: src/splent_io/splent_feature_team/templates/team/list.html:49
+#: src/splent_io/splent_feature_team/templates/team/detail.html:36
+#: src/splent_io/splent_feature_team/templates/team/list.html:52
 msgid "Website"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/detail.html:45
-#: src/splent_io/splent_feature_team/templates/team/list.html:50
+#: src/splent_io/splent_feature_team/templates/team/detail.html:46
+#: src/splent_io/splent_feature_team/templates/team/list.html:57
+#: src/splent_io/splent_feature_team/tests/functional/test_card_email.py:81
 msgid "Email"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/detail.html:50
+#: src/splent_io/splent_feature_team/templates/team/detail.html:51
 msgid "Back to team"
-msgstr ""
-
-#: src/splent_io/splent_feature_team/templates/team/list.html:3
-#: src/splent_io/splent_feature_team/templates/team/list.html:6
-msgid "Team"
 msgstr ""
 
 #: src/splent_io/splent_feature_team/templates/team/list.html:6
@@ -66,64 +99,68 @@ msgstr ""
 msgid "The people behind the project."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/list.html:58
+#: src/splent_io/splent_feature_team/templates/team/list.html:67
 msgid "No team members yet."
 msgstr ""
 
 #: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:4
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:9
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:12
 msgid "Edit role"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:10
-msgid "The description, the logo and the website appear under the section heading on the public team page."
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:13
+msgid ""
+"The description, the logo and the website appear under the section "
+"heading on the public team page."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:12
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:15
 msgid "Back to roles"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:26
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:29
 msgid "Name"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:30
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:33
 msgid "Order"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:34
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:37
 msgid "Description"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:36
-msgid "Optional. Useful when the role stands for an organisation, such as a university or a partner lab."
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:39
+msgid ""
+"Optional. Useful when the role stands for an organisation, such as a "
+"university or a partner lab."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:39
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:42
 msgid "Website URL"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:41
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:44
 msgid "Optional. Links the logo and shows the address under the description."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:44
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:47
 msgid "Logo"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:48
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:51
 msgid "Current logo"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:52
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:55
 msgid "Pick a logo from the media library. Upload new logos in /admin/media."
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:57
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:60
 msgid "Cancel"
 msgstr ""
 
-#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:58
+#: src/splent_io/splent_feature_team/templates/team/admin/role_form.html:61
 msgid "Save role"
 msgstr ""
 
@@ -135,20 +172,3 @@ msgstr ""
 msgid "Details"
 msgstr ""
 
-
-#: src/splent_io/splent_feature_team/routes.py:52
-msgid "This member is not published and is not visible to the public."
-msgstr ""
-
-#: src/splent_io/splent_feature_team/routes.py:127
-msgid "Each link must be an address that starts with http:// or https://."
-msgstr ""
-
-#: src/splent_io/splent_feature_team/routes.py:172
-#, python-format
-msgid "The photo address can be at most %(max)d characters long."
-msgstr ""
-
-#: src/splent_io/splent_feature_team/routes.py:188
-msgid "The photo must be an address that starts with http:// or https://, or a path on this site that starts with /."
-msgstr ""
