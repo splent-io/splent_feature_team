@@ -52,7 +52,7 @@
             <tbody>
                 {% for r in roles %}
                 <tr>
-                    <td colspan="2">
+                    <td colspan="2" style="min-width:16rem">
                         <form method="POST" action="{{ url_for('team.admin_role_edit', role_id=r.id) }}" class="row g-2 align-items-center" id="role-edit-{{ r.id }}">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <div class="col-md-8">
