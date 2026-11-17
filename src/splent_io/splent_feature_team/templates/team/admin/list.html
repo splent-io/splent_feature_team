@@ -22,7 +22,9 @@
 
 {% macro member_row(m, current_role) %}
 <tr>
-    <td style="width:52px">
+    {# On a phone the photo goes, and the buttons take only their width, so
+       the name and position keep room to read instead of a word per line. #}
+    <td style="width:52px" class="d-none d-sm-table-cell">
         {% if m.photo %}
         <img src="{{ m.photo | safe_url }}" alt="" style="width:38px;height:38px;border-radius:50%;object-fit:cover">
         {% else %}
@@ -40,7 +42,7 @@
         </div>
         {% endif %}
     </td>
-    <td style="width:150px" class="text-end">
+    <td class="text-end text-nowrap">
         <a href="{{ url_for('team.admin_edit', member_id=m.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
         <form method="POST" action="{{ url_for('team.admin_delete', member_id=m.id) }}" class="d-inline" data-confirm-tone="danger" data-confirm="Remove {{ m.name }}?">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

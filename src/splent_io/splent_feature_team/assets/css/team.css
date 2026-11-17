@@ -177,6 +177,16 @@
 .member-card .member-card__links a.member-card__email {
     letter-spacing: normal;
     text-transform: none;
+    /* An address has no spaces to break at, and a long one
+       (vicerrectorado_academico@unemi.edu.ec) ran past a phone's screen. */
+    overflow-wrap: anywhere;
+    min-width: 0;
+}
+
+/* The member's own page: the address breaks too, wherever it must. */
+.member-contact a {
+    overflow-wrap: anywhere;
+    min-width: 0;
 }
 
 /* ── Section header for a role that stands for an organisation ──────────────
