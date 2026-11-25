@@ -14,7 +14,6 @@ recursive-include src/splent_io/splent_feature_team/assets *.woff *.woff2 *.ttf 
 prune src/splent_io/splent_feature_team/assets/node_modules
 
 # Seed photos, imported through the media feature on db:seed.
-recursive-include src/splent_io/splent_feature_team/seed_media *.jpg *.jpeg *.png *.webp
 
 # Jinja templates (feature views + hook fragments)
 recursive-include src/splent_io/splent_feature_team/templates *.html

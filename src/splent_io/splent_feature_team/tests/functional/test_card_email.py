@@ -2,9 +2,9 @@
 
 The card linked a member's address as the word "Email", which keeps the
 row of links under the name short, so a product whose cards show the
-address itself, as uvlhub.io's do, had to draw team/list.html again. The
-setting shows the address instead, linked the same way. The member's own
-page shows the address either way.
+address itself had to draw team/list.html again. The setting shows the
+address instead, linked the same way. The member's own page shows the
+address either way.
 
 The product under test may set TEAM_CARD_EMAIL_ADDRESS, so each test sets it.
 """
