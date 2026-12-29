@@ -14,11 +14,7 @@
     </div>
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
-    {% endfor %}
-{% endwith %}
+{{ flashes() }}
 
 {% macro member_row(m, current_role) %}
 <tr>
@@ -44,10 +40,7 @@
     </td>
     <td class="text-end text-nowrap">
         <a href="{{ url_for('team.admin_edit', member_id=m.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
-        <form method="POST" action="{{ url_for('team.admin_delete', member_id=m.id) }}" class="d-inline" data-confirm-tone="danger" data-confirm="Remove {{ m.name }}?">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-            <button class="btn btn-sm btn-outline-danger" type="submit" title="Remove">{{ icon('x') }}</button>
-        </form>
+        {{ delete_button(url_for('team.admin_delete', member_id=m.id), m.name) }}
     </td>
 </tr>
 {% endmacro %}

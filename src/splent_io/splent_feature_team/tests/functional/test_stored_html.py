@@ -132,4 +132,4 @@ def test_the_role_delete_confirm_reads_a_quoted_name_as_data(test_client):
     html = response.get_data(as_text=True)
     form = _form(html, f"/admin/team/roles/{role_id}/delete")
     assert "onsubmit" not in form
-    assert form["data-confirm"] == f"Delete role {ROLE}?"
+    assert form["data-confirm"] == f"Remove {ROLE}?"

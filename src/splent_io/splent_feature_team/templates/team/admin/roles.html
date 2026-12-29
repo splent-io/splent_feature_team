@@ -11,11 +11,7 @@
     <a href="{{ url_for('team.admin_index') }}" class="btn btn-outline-secondary">← Back to team</a>
 </div>
 
-{% with messages = get_flashed_messages(with_categories=true) %}
-    {% for category, message in messages %}
-        <div class="alert alert-{{ 'danger' if category == 'danger' else 'success' }} py-2">{{ message }}</div>
-    {% endfor %}
-{% endwith %}
+{{ flashes() }}
 
 <div class="card mb-4">
     <div class="card-header"><strong>New role</strong></div>
@@ -72,10 +68,7 @@
                     <td class="text-end">
                         <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('team.admin_role_edit', role_id=r.id) }}" title="{{ _('Description, logo and website') }}">{{ _('Details') }}</a>
                         <button class="btn btn-sm btn-outline-primary" type="submit" form="role-edit-{{ r.id }}">Save</button>
-                        <form method="POST" action="{{ url_for('team.admin_role_delete', role_id=r.id) }}" class="d-inline" data-confirm-tone="danger" data-confirm="Delete role {{ r.name }}?">
-                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                            <button class="btn btn-sm btn-outline-danger" type="submit" title="Delete">{{ icon('x') }}</button>
-                        </form>
+                        {{ delete_button(url_for('team.admin_role_delete', role_id=r.id), r.name) }}
                     </td>
                 </tr>
                 {% endfor %}
