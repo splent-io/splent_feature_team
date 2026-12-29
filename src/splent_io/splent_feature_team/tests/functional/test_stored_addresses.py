@@ -118,7 +118,7 @@ def test_a_new_member_with_a_javascript_photo_is_not_created(test_client):
         },
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 400
     html = response.get_data(as_text=True)
     assert _translated(test_client, PHOTO_REFUSED) in html
     # The form comes back with what was typed.
@@ -143,7 +143,7 @@ def test_a_javascript_profile_link_is_refused_and_the_member_kept(test_client):
         },
     )
 
-    assert response.status_code == 200
+    assert response.status_code == 400
     html = response.get_data(as_text=True)
     assert _translated(test_client, LINKS_REFUSED) in html
     assert 'value="Renamed"' in html

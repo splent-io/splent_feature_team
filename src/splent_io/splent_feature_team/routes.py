@@ -13,12 +13,12 @@ from flask_babel import gettext as _
 
 from splent_io.splent_feature_team import team_bp
 from splent_io.splent_feature_team.models import Role, TeamMember
+from splent_framework.admin import Panel
 from splent_framework.content import public_or_preview, unique_slug
 from splent_framework.decorators.decorators import role_required
 from splent_framework.db import db
 from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
-from splent_framework.utils.text import slugify
 from splent_framework.utils.form_helpers import form_int
 
 
@@ -60,82 +60,6 @@ def detail(slug):
 # =====================================================================
 # Helpers
 # =====================================================================
-def _slugify(value):
-    return slugify(value) or "item"
-
-
-def _unique_slug(model, value, exclude_id=None):
-    return unique_slug(model, value, exclude_id, fallback="member")
-
-
-def _member_form_to_data(form):
-    """The member fields the form carries, read from it.
-
-    The form has no field for the member's website, so ``link`` is only
-    set when one is posted. Setting it from a missing field would wipe the
-    website a seeder or an import gave the member on every edit.
-    """
-    links = []
-    for line in (form.get("links") or "").splitlines():
-        line = line.strip()
-        if not line:
-            continue
-        if "|" in line:
-            label, url = line.split("|", 1)
-            links.append({"label": label.strip(), "url": url.strip()})
-        else:
-            links.append({"label": "Link", "url": line})
-    data = {
-        "name": (form.get("name") or "").strip(),
-        "position": (form.get("position") or "").strip(),
-        "affiliation": (form.get("affiliation") or "").strip(),
-        "email": (form.get("email") or "").strip(),
-        "photo": (form.get("photo") or "").strip(),
-        "bio": (form.get("bio") or "").strip(),
-        "links": links,
-        "order": form_int(form, "order"),
-        "published": "published" in form,
-    }
-    if "link" in form:
-        data["link"] = (form.get("link") or "").strip()
-    return data
-
-
-def _member_errors(data):
-    """Why the member in ``data`` cannot be stored, as messages for the form.
-
-    The photo, the website and every profile link end up in a src or an
-    href of the public pages, so they pass the checks the role's logo and
-    website pass: the photo may be an http or https address or a path on
-    this site, the website and the links an http or https address.
-    """
-    errors = [
-        error
-        for error in (
-            _url_error(field, data.get(field, "")) for field in ("photo", "link")
-        )
-        if error
-    ]
-    if any(not _is_web_address(link["url"]) for link in data["links"]):
-        errors.append(
-            _("Each link must be an address that starts with http:// or https://.")
-        )
-    return errors
-
-
-def _submitted_member(data, form):
-    """What the admin typed, for the form shown again after a refusal."""
-    ids = [int(x) for x in form.getlist("roles") if x]
-    return SimpleNamespace(
-        **data, roles=Role.query.filter(Role.id.in_(ids)).all() if ids else []
-    )
-
-
-def _apply_roles(member, form):
-    ids = [int(x) for x in form.getlist("roles") if x]
-    member.roles = Role.query.filter(Role.id.in_(ids)).all() if ids else []
-
-
 #: The width of the Role.logo and Role.link columns, and of the
 #: TeamMember.photo and TeamMember.link ones.
 URL_MAX_LENGTH = 512
@@ -159,11 +83,6 @@ def _url_error(field, value):
         if field == "logo":
             return _(
                 "The logo address can be at most %(max)d characters long.",
-                max=URL_MAX_LENGTH,
-            )
-        if field == "photo":
-            return _(
-                "The photo address can be at most %(max)d characters long.",
                 max=URL_MAX_LENGTH,
             )
         return _(
@@ -263,110 +182,81 @@ def _images():
 # =====================================================================
 # ADMIN — members
 # =====================================================================
-@team_bp.route("/admin/team", methods=["GET"])
-@role_required(*PANEL_ROLES)
+def _links(text):
+    """The profile links typed one per line, as Label|https://url."""
+    links = []
+    for line in text.splitlines():
+        label, bar, url = line.strip().partition("|")
+        if bar:
+            links.append({"label": label.strip(), "url": url.strip()})
+        elif label:
+            links.append({"label": "Link", "url": label})
+    return links
+
+
+class MemberPanel(Panel):
+    """The members, whose form also carries their roles and their links."""
+
+    def read(self, form):
+        """The photo, the website and every profile link end up in a src or
+        an href of the public pages, so they pass the checks the role's logo
+        and website pass."""
+        values, errors = super().read(form)
+        ids = form.getlist("roles", type=int)
+        values["roles"] = Role.query.filter(Role.id.in_(ids)).all() if ids else []
+        values["links"] = _links(form.get("links") or "")
+        for field in ("photo", "link"):
+            address = values.get(field) or ""
+            error = len(address) <= URL_MAX_LENGTH and _url_error(field, address)
+            if error:
+                errors.append(error)
+        if any(not _is_web_address(link["url"]) for link in values["links"]):
+            errors.append(
+                _("Each link must be an address that starts with http:// or https://.")
+            )
+        return values, errors
+
+
+panel = MemberPanel(team_bp, TeamMember, item="member", title="name")
+admin = team_bp.group("/admin/team", role_required(*PANEL_ROLES))
+
+
+@admin.get("")
 def admin_index():
     roles = team_service.roles()
-    groups = {
-        role: sorted(role.members, key=lambda m: (m.order, m.name)) for role in roles
-    }
-    unassigned = [
-        m
-        for m in TeamMember.query.order_by(
-            TeamMember.order.asc(), TeamMember.name.asc()
-        ).all()
-        if not m.roles
-    ]
-    return render_template(
-        "team/admin/list.html", groups=groups, unassigned=unassigned, roles=roles
+    return panel.index(
+        groups={r: sorted(r.members, key=lambda m: (m.order, m.name)) for r in roles},
+        unassigned=[member for member in panel.items() if not member.roles],
+        roles=roles,
     )
 
 
-def _member_form_again(member, data, errors):
-    """The member form once more, with the errors and what was typed."""
-    for error in errors:
-        flash(error, "danger")
-    return render_template(
-        "team/admin/form.html",
-        member=member,
-        submitted=_submitted_member(data, request.form),
-        roles=team_service.roles(),
-    )
-
-
-@team_bp.route("/admin/team/new", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@admin.route("/new", methods=["GET", "POST"])
 def admin_new():
-    if request.method == "POST":
-        data = _member_form_to_data(request.form)
-        if not data["name"]:
-            flash(_("Name is required."), "danger")
-            return redirect(url_for("team.admin_new"))
-        errors = _member_errors(data)
-        if errors:
-            return _member_form_again(None, data, errors)
-        data["slug"] = _unique_slug(TeamMember, data["name"])
-        member = TeamMember(**data)
-        _apply_roles(member, request.form)
-        db.session.add(member)
-        db.session.commit()
-        flash(f"Added {member.name}.", "success")
-        return redirect(url_for("team.admin_index"))
-    return render_template(
-        "team/admin/form.html", member=None, roles=team_service.roles()
-    )
+    return panel.new(roles=team_service.roles())
 
 
-@team_bp.route("/admin/team/<int:member_id>/edit", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@admin.route("/<int:member_id>/edit", methods=["GET", "POST"])
 def admin_edit(member_id):
-    member = TeamMember.query.get_or_404(member_id)
-    if request.method == "POST":
-        data = _member_form_to_data(request.form)
-        if not data["name"]:
-            flash(_("Name is required."), "danger")
-            return redirect(url_for("team.admin_edit", member_id=member_id))
-        errors = _member_errors(data)
-        if errors:
-            # Nothing is changed, and the form comes back with what was
-            # typed, so fixing the one address is all that is left to do.
-            return _member_form_again(member, data, errors)
-        if data["name"] != member.name:
-            data["slug"] = _unique_slug(TeamMember, data["name"], exclude_id=member.id)
-        for key, value in data.items():
-            setattr(member, key, value)
-        _apply_roles(member, request.form)
-        db.session.commit()
-        flash(f"Updated {member.name}.", "success")
-        return redirect(url_for("team.admin_index"))
-    return render_template(
-        "team/admin/form.html", member=member, roles=team_service.roles()
-    )
+    return panel.edit(member_id, roles=team_service.roles())
 
 
-@team_bp.route("/admin/team/<int:member_id>/delete", methods=["POST"])
-@role_required(*PANEL_ROLES)
+@admin.post("/<int:member_id>/delete")
 def admin_delete(member_id):
-    member = TeamMember.query.get_or_404(member_id)
-    name = member.name
-    db.session.delete(member)
-    db.session.commit()
-    flash(f"Removed {name}.", "success")
-    return redirect(url_for("team.admin_index"))
+    return panel.delete(member_id)
 
 
 # =====================================================================
 # ADMIN — roles
 # =====================================================================
-@team_bp.route("/admin/team/roles", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@admin.route("/roles", methods=["GET", "POST"])
 def admin_roles():
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
         if name:
             role = Role(
                 name=name,
-                slug=_unique_slug(Role, name),
+                slug=unique_slug(Role, name, fallback="member"),
                 order=form_int(request.form, "order"),
             )
             errors = _apply_role_details(role, request.form)
@@ -376,13 +266,12 @@ def admin_roles():
                 return redirect(url_for("team.admin_roles"))
             db.session.add(role)
             db.session.commit()
-            flash(f"Created role “{name}”.", "success")
+            flash(_("Added %(name)s.", name=name), "success")
         return redirect(url_for("team.admin_roles"))
     return render_template("team/admin/roles.html", roles=team_service.roles())
 
 
-@team_bp.route("/admin/team/roles/<int:role_id>/edit", methods=["GET", "POST"])
-@role_required(*PANEL_ROLES)
+@admin.route("/roles/<int:role_id>/edit", methods=["GET", "POST"])
 def admin_role_edit(role_id):
     role = Role.query.get_or_404(role_id)
     if request.method == "GET":
@@ -410,12 +299,11 @@ def admin_role_edit(role_id):
     return redirect(url_for("team.admin_roles"))
 
 
-@team_bp.route("/admin/team/roles/<int:role_id>/delete", methods=["POST"])
-@role_required(*PANEL_ROLES)
+@admin.post("/roles/<int:role_id>/delete")
 def admin_role_delete(role_id):
     role = Role.query.get_or_404(role_id)
     name = role.name
     db.session.delete(role)  # cascade clears the pivot rows
     db.session.commit()
-    flash(f"Removed role “{name}”.", "success")
+    flash(_("Removed %(name)s.", name=name), "success")
     return redirect(url_for("team.admin_roles"))
