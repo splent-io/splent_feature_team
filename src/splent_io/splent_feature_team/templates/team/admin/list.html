@@ -1,16 +1,16 @@
 {% extends shell('app') %}
 
-{% block title %}Team{% endblock %}
+{% block title %}{{ _('Team') }}{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
     <div>
-        <h1 class="h3 mb-0">Team</h1>
-        <p class="text-muted mb-0">Manage members and their roles.</p>
+        <h1 class="h3 mb-0">{{ _('Team') }}</h1>
+        <p class="text-muted mb-0">{{ _('Manage members and their roles.') }}</p>
     </div>
     <div class="d-flex gap-2">
-        <a href="{{ url_for('team.admin_roles') }}" class="btn btn-outline-secondary">Manage roles</a>
-        <a href="{{ url_for('team.admin_new') }}" class="btn btn-primary">+ Add member</a>
+        <a href="{{ url_for('team.admin_roles') }}" class="btn btn-outline-secondary">{{ _('Manage roles') }}</a>
+        <a href="{{ url_for('team.admin_new') }}" class="btn btn-primary">+ {{ _('Add member') }}</a>
     </div>
 </div>
 
@@ -29,7 +29,7 @@
     </td>
     <td>
         <strong>{{ m.name }}</strong>
-        {% if not m.published %}<span class="badge bg-warning text-dark ms-1">draft</span>{% endif %}
+        {% if not m.published %}<span class="badge bg-warning text-dark ms-1">{{ _('draft') }}</span>{% endif %}
         {% if m.position %}<div class="text-muted small">{{ m.position }}{% if m.affiliation %} · {{ m.affiliation }}{% endif %}</div>{% endif %}
         {% set other_roles = m.roles | rejectattr('id', 'equalto', current_role.id if current_role else None) | list %}
         {% if other_roles %}
@@ -39,7 +39,7 @@
         {% endif %}
     </td>
     <td class="text-end text-nowrap">
-        <a href="{{ url_for('team.admin_edit', member_id=m.id) }}" class="btn btn-sm btn-outline-primary">Edit</a>
+        <a href="{{ url_for('team.admin_edit', member_id=m.id) }}" class="btn btn-sm btn-outline-primary">{{ _('Edit') }}</a>
         {{ delete_button(url_for('team.admin_delete', member_id=m.id), m.name) }}
     </td>
 </tr>
@@ -60,7 +60,7 @@
         </table>
     </div>
     {% else %}
-    <div class="card-body text-muted small">No members in this role yet.</div>
+    <div class="card-body text-muted small">{{ _('No members in this role yet.') }}</div>
     {% endif %}
 </div>
 {% endfor %}
@@ -68,7 +68,7 @@
 {% if unassigned %}
 <div class="card mb-3 border-warning">
     <div class="card-header d-flex justify-content-between align-items-center">
-        <strong class="text-muted">No role</strong>
+        <strong class="text-muted">{{ _('No role') }}</strong>
         <span class="badge bg-secondary">{{ unassigned | length }}</span>
     </div>
     <div class="table-responsive">

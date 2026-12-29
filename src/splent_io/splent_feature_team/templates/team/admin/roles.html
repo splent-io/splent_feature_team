@@ -1,48 +1,48 @@
 {% extends shell('app') %}
 
-{% block title %}Roles{% endblock %}
+{% block title %}{{ _('Roles') }}{% endblock %}
 
 {% block content %}
 <div class="d-flex flex-column align-items-start gap-2 mb-4">
     <div>
-        <h1 class="h3 mb-0">Roles</h1>
-        <p class="text-muted mb-0">Sections that group team members.</p>
+        <h1 class="h3 mb-0">{{ _('Roles') }}</h1>
+        <p class="text-muted mb-0">{{ _('Sections that group team members.') }}</p>
     </div>
-    <a href="{{ url_for('team.admin_index') }}" class="btn btn-outline-secondary">← Back to team</a>
+    <a href="{{ url_for('team.admin_index') }}" class="btn btn-outline-secondary">← {{ _('Back to team') }}</a>
 </div>
 
 {{ flashes() }}
 
 <div class="card mb-4">
-    <div class="card-header"><strong>New role</strong></div>
+    <div class="card-header"><strong>{{ _('New role') }}</strong></div>
     <div class="card-body">
         <form method="POST" action="{{ url_for('team.admin_roles') }}" class="row g-2 align-items-end">
             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
             <div class="col-md-7">
-                <label class="form-label">Name *</label>
-                <input name="name" class="form-control" required placeholder="e.g. Faculty">
+                <label class="form-label" for="name">{{ _('Name') }} *</label>
+                <input id="name" name="name" class="form-control" required placeholder="{{ _('e.g. Faculty') }}">
             </div>
             <div class="col-md-3">
-                <label class="form-label">Order</label>
-                <input name="order" type="number" class="form-control" value="0">
+                <label class="form-label" for="order">{{ _('Order') }}</label>
+                <input id="order" name="order" type="number" class="form-control" value="0">
             </div>
             <div class="col-md-2 d-grid">
-                <button class="btn btn-primary" type="submit">Add role</button>
+                <button class="btn btn-primary" type="submit">{{ _('Add role') }}</button>
             </div>
         </form>
     </div>
 </div>
 
 <div class="card">
-    <div class="card-header"><strong>Existing roles</strong></div>
+    <div class="card-header"><strong>{{ _('Existing roles') }}</strong></div>
     {% if roles %}
     <div class="table-responsive">
         <table class="table table-hover align-middle mb-0">
             <thead>
                 <tr>
-                    <th>Name</th>
-                    <th style="width:120px">Order</th>
-                    <th style="width:240px" class="text-end">Actions</th>
+                    <th>{{ _('Name') }}</th>
+                    <th style="width:120px">{{ _('Order') }}</th>
+                    <th style="width:240px" class="text-end">{{ _('Actions') }}</th>
                 </tr>
             </thead>
             <tbody>
@@ -52,10 +52,10 @@
                         <form method="POST" action="{{ url_for('team.admin_role_edit', role_id=r.id) }}" class="row g-2 align-items-center" id="role-edit-{{ r.id }}">
                             <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
                             <div class="col-md-8">
-                                <input name="name" class="form-control form-control-sm" value="{{ r.name }}" required>
+                                <input name="name" aria-label="{{ _('Name') }}" class="form-control form-control-sm" value="{{ r.name }}" required>
                             </div>
                             <div class="col-md-4">
-                                <input name="order" type="number" class="form-control form-control-sm" value="{{ r.order }}">
+                                <input name="order" aria-label="{{ _('Order') }}" type="number" class="form-control form-control-sm" value="{{ r.order }}">
                             </div>
                         </form>
                         {% if r.logo or r.description %}
@@ -67,7 +67,7 @@
                     </td>
                     <td class="text-end">
                         <a class="btn btn-sm btn-outline-secondary" href="{{ url_for('team.admin_role_edit', role_id=r.id) }}" title="{{ _('Description, logo and website') }}">{{ _('Details') }}</a>
-                        <button class="btn btn-sm btn-outline-primary" type="submit" form="role-edit-{{ r.id }}">Save</button>
+                        <button class="btn btn-sm btn-outline-primary" type="submit" form="role-edit-{{ r.id }}">{{ _('Save') }}</button>
                         {{ delete_button(url_for('team.admin_role_delete', role_id=r.id), r.name) }}
                     </td>
                 </tr>
@@ -76,7 +76,7 @@
         </table>
     </div>
     {% else %}
-    <div class="card-body text-muted small">No roles yet. Create the first one above.</div>
+    <div class="card-body text-muted small">{{ _('No roles yet. Create the first one above.') }}</div>
     {% endif %}
 </div>
 {% endblock %}

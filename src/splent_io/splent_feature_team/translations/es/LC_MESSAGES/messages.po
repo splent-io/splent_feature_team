@@ -176,3 +176,86 @@ msgstr "Descripción, logo y sitio web"
 #: src/splent_io/splent_feature_team/templates/team/admin/roles.html:73
 msgid "Details"
 msgstr "Detalles"
+
+msgid "Actions"
+msgstr "Acciones"
+
+msgid "Add member"
+msgstr "Añadir miembro"
+
+msgid "Add role"
+msgstr "Añadir rol"
+
+msgid "Affiliation"
+msgstr "Afiliación"
+
+msgid "Bio"
+msgstr "Biografía"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit member"
+msgstr "Editar miembro"
+
+msgid "Existing roles"
+msgstr "Roles que ya hay"
+
+msgid "Links"
+msgstr "Enlaces"
+
+msgid "Manage members and their roles."
+msgstr "Los miembros y sus roles."
+
+msgid "Manage roles"
+msgstr "Gestionar los roles"
+
+msgid "New role"
+msgstr "Nuevo rol"
+
+msgid "No members in this role yet."
+msgstr "Todavía no hay nadie con este rol."
+
+msgid "No role"
+msgstr "Sin rol"
+
+
+msgid "No roles yet. Create the first one above."
+msgstr "Todavía no hay roles. Crea el primero arriba."
+
+msgid "Photo URL"
+msgstr "Dirección de la foto"
+
+msgid "Position / title"
+msgstr "Cargo"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgid "Roles"
+msgstr "Roles"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Sections that group team members."
+msgstr "Los apartados en que se agrupa el equipo."
+
+
+msgid "draft"
+msgstr "borrador"
+
+msgid "e.g. Faculty"
+msgstr "p. ej. Profesorado"
+
+msgid "e.g. Full Professor"
+msgstr "p. ej. Catedrática"
+
+msgid "There are no roles yet."
+msgstr "Todavía no hay roles."
+
+msgid "Create the first one"
+msgstr "Crea el primero"
