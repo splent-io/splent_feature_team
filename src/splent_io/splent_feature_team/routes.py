@@ -12,11 +12,10 @@ from flask import (
 from flask_babel import gettext as _
 
 from splent_io.splent_feature_team import team_bp
-from splent_io.splent_feature_team.models import Role, TeamMember
+from splent_io.splent_feature_team.models import TeamMember
 from splent_framework.admin import Panel
-from splent_framework.content import public_or_preview, unique_slug
+from splent_framework.content import public_or_preview
 from splent_framework.decorators.decorators import role_required
-from splent_framework.db import db
 from splent_framework.roles import PANEL_ROLES
 from splent_framework.services.service_locator import service_proxy
 from splent_framework.utils.form_helpers import form_int
@@ -202,8 +201,7 @@ class MemberPanel(Panel):
         an href of the public pages, so they pass the checks the role's logo
         and website pass."""
         values, errors = super().read(form)
-        ids = form.getlist("roles", type=int)
-        values["roles"] = Role.query.filter(Role.id.in_(ids)).all() if ids else []
+        values["roles"] = team_service.roles_among(form.getlist("roles", type=int))
         values["links"] = _links(form.get("links") or "")
         for field in ("photo", "link"):
             address = values.get(field) or ""
@@ -225,7 +223,7 @@ admin = team_bp.group("/admin/team", role_required(*PANEL_ROLES))
 def admin_index():
     roles = team_service.roles()
     return panel.index(
-        groups={r: sorted(r.members, key=lambda m: (m.order, m.name)) for r in roles},
+        groups=team_service.everyone_by_role(roles),
         unassigned=[member for member in panel.items() if not member.roles],
         roles=roles,
     )
@@ -254,18 +252,13 @@ def admin_roles():
     if request.method == "POST":
         name = (request.form.get("name") or "").strip()
         if name:
-            role = Role(
-                name=name,
-                slug=unique_slug(Role, name, fallback="member"),
-                order=form_int(request.form, "order"),
-            )
+            role = team_service.new_role(name, form_int(request.form, "order"))
             errors = _apply_role_details(role, request.form)
             if errors:
                 for error in errors:
                     flash(error, "danger")
                 return redirect(url_for("team.admin_roles"))
-            db.session.add(role)
-            db.session.commit()
+            team_service.add_role(role)
             flash(_("Added %(name)s.", name=name), "success")
         return redirect(url_for("team.admin_roles"))
     return render_template("team/admin/roles.html", roles=team_service.roles())
@@ -273,7 +266,7 @@ def admin_roles():
 
 @admin.route("/roles/<int:role_id>/edit", methods=["GET", "POST"])
 def admin_role_edit(role_id):
-    role = Role.query.get_or_404(role_id)
+    role = team_service.get_role_or_404(role_id)
     if request.method == "GET":
         # The full form: the list edits name and order inline, this page
         # adds the description, the logo and the website of the section.
@@ -292,18 +285,16 @@ def admin_role_edit(role_id):
                 submitted=_submitted_role(role, request.form),
                 media=_images(),
             )
-        role.name = name
-        role.order = form_int(request.form, "order", default=role.order or 0)
-        db.session.commit()
+        order = form_int(request.form, "order", default=role.order or 0)
+        team_service.update_role(role, name, order)
         flash(_("Role updated."), "success")
     return redirect(url_for("team.admin_roles"))
 
 
 @admin.post("/roles/<int:role_id>/delete")
 def admin_role_delete(role_id):
-    role = Role.query.get_or_404(role_id)
+    role = team_service.get_role_or_404(role_id)
     name = role.name
-    db.session.delete(role)  # cascade clears the pivot rows
-    db.session.commit()
+    team_service.delete_role(role)
     flash(_("Removed %(name)s.", name=name), "success")
     return redirect(url_for("team.admin_roles"))

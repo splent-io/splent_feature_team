@@ -38,6 +38,12 @@ class TeamRepository(BaseRepository):
     def roles(self) -> list[Role]:
         return Role.query.order_by(Role.order.asc(), Role.name.asc()).all()
 
+    def roles_among(self, ids) -> list[Role]:
+        return Role.query.filter(Role.id.in_(ids)).all()
+
+    def get_role_or_404(self, role_id: int) -> Role:
+        return db.get_or_404(Role, role_id)
+
     def grouped(self, include_empty: bool = False) -> dict[Role, list[TeamMember]]:
         """Published members grouped by role, roles ordered by ``Role.order``.
 
